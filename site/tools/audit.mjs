@@ -120,7 +120,7 @@ for (const name of names) {
       const pick = i === 0 ? (r.a + 1) % 3 : r.a;
       await page.locator(`#film .opt[data-i="${pick}"]:not([disabled])`).click();
       log.review.push({ q: r.q, coach: await coach() });
-      await page.waitForTimeout(1500);
+      await page.locator('#say .go').click();
     }
     await page.waitForFunction(() => /TODAY YOU LEARNED/.test(document.querySelector('#film')?.textContent || ''), null, { timeout: 15000 });
     log.report = await page.locator('#film').innerText();

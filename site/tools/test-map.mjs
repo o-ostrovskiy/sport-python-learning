@@ -61,7 +61,7 @@ try {
     await page.waitForFunction(k => document.querySelectorAll('#nb .cell')[k - 1].classList.contains('done'), k, { timeout: LONG });
   }
   await page.locator('#say .go').click();   // film review
-  for (const a of await page.evaluate(() => seasonState.REVIEW.map(r => r.a))) { await page.locator(`#film .opt[data-i="${a}"]:not([disabled])`).click(); await page.waitForTimeout(1500); }
+  for (const a of await page.evaluate(() => seasonState.REVIEW.map(r => r.a))) { await page.locator(`#film .opt[data-i="${a}"]:not([disabled])`).click(); await page.locator('#say .go').click(); }
   await page.getByRole('button', { name: 'Back to the map' }).click();
 
   step('back on the map: Week 1 has a trophy, Week 2 glows');
