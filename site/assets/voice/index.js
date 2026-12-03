@@ -13,7 +13,7 @@ window.COACH_VOICE = Object.assign(window.COACH_VOICE || {}, {
  "Python is ready. Press Run on Play 1!": "python-is-ready-press-run-on-play-1-50304e28.mp3",
  "Film room time! A few quick questions about today, just for fun. One try each.": "film-room-time-a-few-quick-questions-abo-3330087a.mp3",
  "Yes! Locked in.": "yes-locked-in-65361bdd.mp3",
- "Good try! The green one is the answer. Now you know it.": "good-try-the-green-one-is-the-answer-now-09bc4a45.mp3",
+ "Good try!": "good-try-147513ec.mp3",
  "Great game! Look at everything you learned today. See you next week!": "great-game-look-at-everything-you-learne-21312199.mp3",
  "Hmm, good question. Let me think…": "hmm-good-question-let-me-think-845ca1a0.mp3",
  "Good question for another day! In the film room I can only talk about Python and this lab. Ask me about your code, an error, or what a word like append means.": "good-question-for-another-day-in-the-fil-44b839a9.mp3",

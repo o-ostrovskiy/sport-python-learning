@@ -21,6 +21,7 @@ window.COACH_VOICE = Object.assign(window.COACH_VOICE || {}, {
  "Jefferson, with 1,809 yards in 2022. Each card sits at one spot of the list, and we pick out its values by key.": "jefferson-with-1-809-yards-in-2022-each-4586cb94.mp3",
  "Change the names inside the quotes on line 1. Keep the commas between them.": "change-the-names-inside-the-quotes-on-li-cd9680a2.mp3",
  "For running backs: my_names = [\"Saquon Barkley\", \"Derrick Henry\", \"Bijan Robinson\"] and stat = \"rushing_yards\"": "for-running-backs-my-names-saquon-barkle-ed603dc0.mp3",
+ "in never gives back a name. It only answers True or False.": "in-never-gives-back-a-name-it-only-answe-6153bafc.mp3",
  "Five, exactly!": "five-exactly-49bdd653.mp3",
  "\"college\" was new, so Python added it. \"team\" was already there, so Python replaced Giants with Eagles. A key can only be on the card once.": "college-was-new-so-python-added-it-team-17658d0e.mp3",
  "The card must be a dictionary. Keep the curly brackets { } and the \"key\": value pairs.": "the-card-must-be-a-dictionary-keep-the-c-8d0c6321.mp3",

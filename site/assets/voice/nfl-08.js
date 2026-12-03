@@ -22,6 +22,7 @@ window.COACH_VOICE = Object.assign(window.COACH_VOICE || {}, {
  "Line 4 should be: max_tries = 3": "line-4-should-be-max-tries-3-b5939519.mp3",
  "Change only the words inside the quotes on the stat line. Keep the quotes.": "change-only-the-words-inside-the-quotes-6f2f6f94.mp3",
  "Like this: stat = \"rushing_yards\"": "like-this-stat-rushing-yards-18ca7b4e.mp3",
+ "No error. Python is happy to put two pieces of text together with +.": "no-error-python-is-happy-to-put-two-piec-c1157da7.mp3",
  "You remembered Lab 2!": "you-remembered-lab-2-d21fb5d1.mp3",
  "input( ) always hands back text, even when you type digits. And + glues text together, so \"4\" + \"4\" is \"44\".": "input-always-hands-back-text-even-when-y-18109141.mp3",
  "Look at the toss line. The missing word picks one thing from the list, and it has 6 letters.": "look-at-the-toss-line-the-missing-word-p-15dfa115.mp3",

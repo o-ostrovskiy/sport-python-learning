@@ -21,6 +21,7 @@ window.COACH_VOICE = Object.assign(window.COACH_VOICE || {}, {
  "Change if hr >= 30: to if hr >= 50:.": "change-if-hr-30-to-if-hr-50-122a9862.mp3",
  "Change the name inside the quotes on the first line. Try \"Hank Aaron\" or \"Babe Ruth\".": "change-the-name-inside-the-quotes-on-the-54f07462.mp3",
  "Spell the name exactly, with capital letters: player = \"Hank Aaron\".": "spell-the-name-exactly-with-capital-lett-d428756e.mp3",
+ "Python does real math with numbers. It does not glue the digits together.": "python-does-real-math-with-numbers-it-do-cf975a72.mp3",
  "You read it right!": "you-read-it-right-042058c2.mp3",
  "print(\"Play ball!\") is not pushed in, so it is not inside the loop. Python finishes all 9 trips around the loop first, then moves on.": "print-play-ball-is-not-pushed-in-so-it-i-3e2238c8.mp3",
  "The team must be a list. Keep the square brackets [ ] around the names.": "the-team-must-be-a-list-keep-the-square-20638d8f.mp3",

@@ -22,6 +22,7 @@ window.COACH_VOICE = Object.assign(window.COACH_VOICE || {}, {
  "There are the top 5 home run hitters. The numbers on the left and the last line are the table's own notes: ignore them. names is still a piece of the table, not a list yet.": "there-are-the-top-5-home-run-hitters-the-f282a119.mp3",
  "Square brackets, commas, quotes: it is a list now, so [0] and in work on it. No Judge this time! And in 2026 Kyle Schwarber and Pete Crow-Armstrong both hit 45: a tie, so Python just puts one of them first.": "square-brackets-commas-quotes-it-is-a-li-42028fd6.mp3",
  "Change the names inside the quotes on lines 2 and 3. Keep .append( ) and the quotes.": "change-the-names-inside-the-quotes-on-li-1d8f0017.mp3",
+ "Sorting is the job of sort_values. list( ) keeps the names in the same order.": "sorting-is-the-job-of-sort-values-list-k-f5e3ec4a.mp3",
  "You saw it coming!": "you-saw-it-coming-0715897c.mp3",
  "No red error, but it is wrong: Python glued the two names into one player. The comma is what keeps players apart.": "no-red-error-but-it-is-wrong-python-glue-613addd7.mp3",
  "The team must be a list. Keep the square brackets [ ] around the names.": "the-team-must-be-a-list-keep-the-square-20638d8f.mp3",
