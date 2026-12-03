@@ -42,8 +42,9 @@ try {
             const state = await page.waitForFunction(k => { const c = document.querySelectorAll('#nb .cell')[k - 1];
               return c.classList.contains('done') ? 'done' : c.querySelector('.asks') ? 'ask' : c.querySelector('.out.err') && !seasonState.cells[k - 1].running ? 'err' : ''; }, k, { timeout: LONG }).then(h => h.jsonValue()).catch(async e => { throw new Error(`play ${k} stuck: ${await cell.locator(".out").innerText().catch(() => "")} / coach: ${await page.locator("#say").innerText()}`); });
             if (state !== 'ask') break;
+            const box = await cell.locator('.asks').elementHandle();   // each question is a new box: wait for this one to go
             await cell.locator('.asks input').fill(String(inputs.length ? inputs.shift() : '1')); await cell.locator('.asks input').press('Enter');
-            await page.waitForFunction(k => !document.querySelectorAll('#nb .cell')[k - 1].querySelector('.asks'), k);
+            await page.waitForFunction(el => !el.isConnected, box);
           }
         }
         await page.waitForFunction(k => document.querySelectorAll('#nb .cell')[k - 1].classList.contains('done'), k, { timeout: 15000 })
