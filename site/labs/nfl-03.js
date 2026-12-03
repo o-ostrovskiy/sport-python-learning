@@ -120,12 +120,24 @@ const LAB3 = [
     ok: 'Adrian Peterson, about 14,900 yards to 11,400 (through the 2024 season). But Henry is still playing! If a total ever says 0, check the spelling of the name.' }
 ];
 const REVIEW3 = [
-  { skill: 'compare', q: 'What prints?', code: 'print(7 >= 7)', opts: ['True', 'False', '7'], a: 0 },
-  { skill: 'compare', q: 'Which symbol means "at most" (smaller, or the same)?', opts: ['<', '>=', '<='], a: 2 },
-  { skill: 'ifelse', q: 'What prints?', code: 'yards = 4\nif yards >= 10:\n    print("First down!")\nelse:\n    print("Not yet.")', opts: ['First down!', 'Not yet.', 'nothing at all'], a: 1 },
-  { skill: 'ifelse', q: 'What is missing from this line?', code: 'if yards >= 10\n    print("First down!")', opts: ['quotes around yards', 'a colon at the end of the if line', 'nothing, it is fine'], a: 1 },
-  { skill: 'elif', q: 'What prints?', code: 'best = 250\nif best >= 100:\n    print("Big game!")\nelif best >= 200:\n    print("MONSTER GAME!")', opts: ['Big game!', 'MONSTER GAME!', 'both lines'], a: 0 },
-  { skill: 'debug', q: 'The totals are the same. Which line catches the tie?', opts: ['elif total1 = total2:', 'elif total1 == total2:', 'else total1 == total2:'], a: 1 }
+  { skill: 'compare', q: 'What prints?', code: 'print(7 >= 7)', opts: ['True', 'False', '7'], a: 0,
+    tips: ['', 'Close! 7 is not <b>bigger</b> than 7, but <code>&gt;=</code> also says yes when they are the same.', '<code>&gt;=</code> asks a yes-or-no question, so Python answers <code>True</code> or <code>False</code>, not a number.'],
+    why: '<code>&gt;=</code> asks "is it at least?" 7 is the same as 7, so the answer is yes: <code>True</code>.' },
+  { skill: 'compare', q: 'Which symbol means "at most" (smaller, or the same)?', opts: ['<', '>=', '<='], a: 2,
+    tips: ['Close! <code>&lt;</code> means only "smaller than". It says False when the two are the same.', '<code>&gt;=</code> means "at least": bigger, or the same. That is the opposite.', ''],
+    why: '<code>&lt;=</code> is two symbols together: "smaller than" and "the same". So it means at most.' },
+  { skill: 'ifelse', q: 'What prints?', code: 'yards = 4\nif yards >= 10:\n    print("First down!")\nelse:\n    print("Not yet.")', opts: ['First down!', 'Not yet.', 'nothing at all'], a: 1,
+    tips: ['4 is not at least 10, so the <code>if</code> question is False. Python skips the line under it.', '', 'The <code>if</code> part is skipped, but <code>else</code> means "otherwise". It runs when the <code>if</code> question is False.'],
+    why: 'Is 4 at least 10? No, so the question is <code>False</code>. Python skips the <code>if</code> part and runs the <code>else</code> part: Not yet.' },
+  { skill: 'ifelse', q: 'What is missing from this line?', code: 'if yards >= 10\n    print("First down!")', opts: ['quotes around yards', 'a colon at the end of the if line', 'nothing, it is fine'], a: 1,
+    tips: ['<code>yards</code> is a locker, so it needs no quotes. With quotes, Python would see the word, not the number inside.', '', 'Python shows a red <code>SyntaxError</code> here. Look at the very end of the <code>if</code> line.'],
+    why: 'Every <code>if</code> line ends with a colon <code>:</code>, which means "here is what to do". Without it, Python shows a <code>SyntaxError</code>.' },
+  { skill: 'elif', q: 'What prints?', code: 'best = 250\nif best >= 100:\n    print("Big game!")\nelif best >= 200:\n    print("MONSTER GAME!")', opts: ['Big game!', 'MONSTER GAME!', 'both lines'], a: 0,
+    tips: ['', '250 is at least 200, but Python never gets there. It checks from the top, and the first rule is already True.', 'Only one part ever runs: the first one that is True. Python skips everything below it.'],
+    why: 'Python asks from top to bottom. Is 250 at least 100? Yes, so it prints Big game! and skips the <code>elif</code>. The order of the rules matters.' },
+  { skill: 'debug', q: 'The totals are the same. Which line catches the tie?', opts: ['elif total1 = total2:', 'elif total1 == total2:', 'else total1 == total2:'], a: 1,
+    tips: ['One <code>=</code> puts something into a locker. It does not ask a question, so Python shows a red error.', '', '<code>else</code> never asks a question. It just means "otherwise", so it is written <code>else:</code> with nothing else.'],
+    why: '<code>elif</code> asks one more question, and <code>==</code> asks "are they the same?" If the totals match, the machine says it is a tie.' }
 ];
 
 registerLab('nfl', 3, {

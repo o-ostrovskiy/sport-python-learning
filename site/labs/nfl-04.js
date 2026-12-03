@@ -76,12 +76,24 @@ const LAB4 = [
       return { ok: true, msg: `Seven players, and your last pick is ${esc(String((await q('my_board[6]'))))}, at spot 6: one less than <code>len( )</code>. Great draft, GM!` }; } }
 ];
 const REVIEW4 = [
-  { skill: 'lists', q: 'Which one is a correct list of two players?', opts: ['["Josh Allen" "Saquon Barkley"]', '["Josh Allen", "Saquon Barkley"]', '"Josh Allen", "Saquon Barkley"'], a: 1 },
-  { skill: 'index', q: 'What prints?', code: 'board = ["Chase", "Jefferson", "London"]\nprint(board[2])', opts: ['Jefferson', 'London', 'a red error'], a: 1 },
-  { skill: 'index', q: 'A board has 4 players. What is the number of the LAST spot?', opts: ['4', '3', '0'], a: 1 },
-  { skill: 'methods', q: 'Which line adds Lamar Jackson to the end of the board?', opts: ['board.append("Lamar Jackson")', 'board + "Lamar Jackson"', 'board["Lamar Jackson"]'], a: 0 },
-  { skill: 'methods', q: 'What prints?', code: 'board = ["Josh Allen"]\nprint("josh allen" in board)', opts: ['True', 'False', 'Josh Allen'], a: 1 },
-  { skill: 'tables', q: 'names is a column from the table. What does list(names) do?', opts: ['counts the names', 'sorts the names', 'turns them into a proper list'], a: 2 }
+  { skill: 'lists', q: 'Which one is a correct list of two players?', opts: ['["Josh Allen" "Saquon Barkley"]', '["Josh Allen", "Saquon Barkley"]', '"Josh Allen", "Saquon Barkley"'], a: 1,
+    tips: ['The comma is missing. Python glues the two names into one player, so this list has only 1 name.', '', 'The square brackets are missing. A list starts with <code>[</code> and ends with <code>]</code>.'],
+    why: 'A list needs square brackets around it and a comma between the players. Each name keeps its own quotes.' },
+  { skill: 'index', q: 'What prints?', code: 'board = ["Chase", "Jefferson", "London"]\nprint(board[2])', opts: ['Jefferson', 'London', 'a red error'], a: 1,
+    tips: ['Jefferson is at spot 1. Python counts from 0, so Chase is spot 0 and Jefferson is spot 1.', '', 'No error here. The board has 3 players, so the spots 0, 1 and 2 all exist.'],
+    why: 'Python counts from 0: Chase is spot 0, Jefferson is spot 1, London is spot 2. So <code>board[2]</code> is London.' },
+  { skill: 'index', q: 'A board has 4 players. What is the number of the LAST spot?', opts: ['4', '3', '0'], a: 1,
+    tips: ['Close! There are 4 players, but Python counts from 0. Asking for spot 4 gives an <code>IndexError</code>.', '', 'Spot 0 is the <b>first</b> player, at the top of the board.'],
+    why: 'The spots are 0, 1, 2, 3. The last spot is always one less than <code>len( )</code>: 4 - 1 = 3.' },
+  { skill: 'methods', q: 'Which line adds Lamar Jackson to the end of the board?', opts: ['board.append("Lamar Jackson")', 'board + "Lamar Jackson"', 'board["Lamar Jackson"]'], a: 0,
+    tips: ['', 'Python cannot add a piece of text to a list with <code>+</code>. It shows a red error and the board does not change.', 'Square brackets after the board need a spot number, like <code>board[0]</code>. A name there gives a red error.'],
+    why: '<code>.append( )</code> means "add to the end". The dot means "do this to that": to <code>board</code>, add Lamar Jackson at the end.' },
+  { skill: 'methods', q: 'What prints?', code: 'board = ["Josh Allen"]\nprint("josh allen" in board)', opts: ['True', 'False', 'Josh Allen'], a: 1,
+    tips: ['Close! The name looks the same, but the board has a big <code>J</code> and a big <code>A</code>. To Python those are different letters.', '', '<code>in</code> never gives back a name. It only answers <code>True</code> or <code>False</code>.'],
+    why: '<code>in</code> says <code>True</code> only when the name is spelled exactly the same. Small <code>j</code> is not big <code>J</code>, so the answer is <code>False</code>.' },
+  { skill: 'tables', q: 'names is a column from the table. What does list(names) do?', opts: ['counts the names', 'sorts the names', 'turns them into a proper list'], a: 2,
+    tips: ['Counting is the job of <code>len( )</code>. It gives one number, not the names.', 'Sorting is the job of <code>sort_values</code>. <code>list( )</code> keeps the names in the same order.', ''],
+    why: '<code>list( )</code> turns the piece of the table into a proper list, with square brackets and commas. Then <code>[0]</code> and <code>in</code> work on it.' }
 ];
 
 registerLab('nfl', 4, {

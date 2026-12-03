@@ -111,12 +111,24 @@ const LAB6 = [
       return { ok: true, msg: `The winner is ${esc((await g('winner')))}, and the answer is saved in <code>winner</code>, because your machine <b>returns</b> it. Machine built, Engineer! 🏆` }; } }
 ];
 const REVIEW6 = [
-  { skill: 'build', q: 'What does this box show when you run it?', code: 'def cheer():\n    print("Go team!")', opts: ['Go team!', 'nothing: it only builds the machine', 'a red error'], a: 1 },
-  { skill: 'build', q: 'Which line USES a machine called cheer?', opts: ['def cheer():', 'cheer()', 'print("cheer")'], a: 1 },
-  { skill: 'inputs', q: 'What prints?', code: 'def score(touchdowns, field_goals):\n    return touchdowns * 6 + field_goals * 3\n\nprint(score(1, 2))', opts: ['12', '15', '9'], a: 0 },
-  { skill: 'ret', q: 'What prints?', code: 'def double(yards):\n    print(yards * 2)\n\nanswer = double(10)\nprint(answer)', opts: ['20 and then 20', '20 and then None', 'None and then 20'], a: 1 },
-  { skill: 'ret', q: 'Which word hands the answer back out of a machine?', opts: ['print', 'def', 'return'], a: 2 },
-  { skill: 'team', q: 'fantasy_season uses fantasy_points inside it. Is that allowed?', opts: ['Yes, a machine can use another machine', 'No, a machine must work alone', 'Only inside a loop'], a: 0 }
+  { skill: 'build', q: 'What does this box show when you run it?', code: 'def cheer():\n    print("Go team!")', opts: ['Go team!', 'nothing: it only builds the machine', 'a red error'], a: 1,
+    tips: ['The <code>print</code> line is inside the machine. It runs only when someone calls <code>cheer()</code>, and nobody does here.', '', 'No error. The colon and the indent are both there, so Python builds the machine just fine.'],
+    why: '<code>def</code> only builds the machine and teaches Python its name. Nothing calls <code>cheer()</code>, so nothing shows.' },
+  { skill: 'build', q: 'Which line USES a machine called cheer?', opts: ['def cheer():', 'cheer()', 'print("cheer")'], a: 1,
+    tips: ['<code>def</code> builds the machine. It does not switch it on.', '', 'The quotes make it plain text, so Python just shows the word cheer and never runs the machine.'],
+    why: 'To call a machine, write its name with round brackets: <code>cheer()</code>. Then Python runs the lines inside it.' },
+  { skill: 'inputs', q: 'What prints?', code: 'def score(touchdowns, field_goals):\n    return touchdowns * 6 + field_goals * 3\n\nprint(score(1, 2))', opts: ['12', '15', '9'], a: 0,
+    tips: ['', 'That is 2 touchdowns and 1 field goal. But the order matters: the first number, 1, goes into <code>touchdowns</code>.', 'That counts only 1 field goal. The second number, 2, goes into <code>field_goals</code>, so it is 2 * 3.'],
+    why: '1 goes into <code>touchdowns</code> and 2 into <code>field_goals</code>. Times first: 1 * 6 = 6 and 2 * 3 = 6. Then plus: 6 + 6 = 12.' },
+  { skill: 'ret', q: 'What prints?', code: 'def double(yards):\n    print(yards * 2)\n\nanswer = double(10)\nprint(answer)', opts: ['20 and then 20', '20 and then None', 'None and then 20'], a: 1,
+    tips: ['The machine only <b>shows</b> 20. It has no <code>return</code>, so it hands back nothing, and <code>answer</code> gets <code>None</code>.', '', 'The order is the other way. The machine runs first and shows 20. The last line runs after it.'],
+    why: '<code>double(10)</code> shows 20 with <code>print</code>. It has no <code>return</code>, so <code>answer</code> gets <code>None</code>, Python\'s word for "nothing". The last line shows that.' },
+  { skill: 'ret', q: 'Which word hands the answer back out of a machine?', opts: ['print', 'def', 'return'], a: 2,
+    tips: ['<code>print</code> only shows something on the screen. The answer does not come back out.', '<code>def</code> builds the machine. It does not hand anything back.', ''],
+    why: '<code>return</code> means "hand this back". The answer goes back to where the machine was called, so you can keep it in a locker.' },
+  { skill: 'team', q: 'fantasy_season uses fantasy_points inside it. Is that allowed?', opts: ['Yes, a machine can use another machine', 'No, a machine must work alone', 'Only inside a loop'], a: 0,
+    tips: ['', 'Machines can work together. <code>fantasy_season</code> finds the stats, then hands them to <code>fantasy_points</code>.', 'No loop is needed. A machine can call another machine anywhere inside it.'],
+    why: '<code>fantasy_season</code> adds up the yards and touchdowns, then calls <code>fantasy_points</code> to turn them into points. A machine can use another machine.' }
 ];
 
 registerLab('nfl', 6, {

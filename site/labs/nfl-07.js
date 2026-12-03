@@ -123,12 +123,24 @@ const LAB7 = [
       return { ok: true, msg: `${n} cards! The biggest season in your deck: ${esc(String((await q('max(deck, key=lambda c: c["yards"])["name"]'))))}, ${(await q('max(c["yards"] for c in deck)')).toLocaleString('en-US')} yards. A list, a loop, a machine and dictionaries, all working together. Full deck, Collector! 🏆` }; } }
 ];
 const REVIEW7 = [
-  { skill: 'cards', q: 'Which one is a correct dictionary?', opts: ['{"name": "Josh Allen", "number": 17}', '["name": "Josh Allen", "number": 17]', '{"name" = "Josh Allen", "number" = 17}'], a: 0 },
-  { skill: 'keys', q: 'What prints?', code: 'card = {"name": "Lamar Jackson", "team": "Ravens"}\nprint(card["team"])', opts: ['team', 'Ravens', 'Lamar Jackson'], a: 1 },
-  { skill: 'keys', q: 'What happens?', code: 'card = {"name": "Lamar Jackson"}\nprint(card["number"])', opts: ['it prints 0', 'it prints nothing', 'a red KeyError'], a: 2 },
-  { skill: 'keys', q: 'The card already has a "team". What does this line do?', code: 'card["team"] = "Eagles"', opts: ['changes the team to Eagles', 'adds a second team', 'gives a red error'], a: 0 },
-  { skill: 'lookup', q: 'What prints?', code: 'teams = {"KC": "Chiefs", "GB": "Packers"}\nprint("DAL" in teams)', opts: ['True', 'False', 'Cowboys'], a: 1 },
-  { skill: 'deck', q: 'deck is a list of cards. What is deck[0]?', opts: ['the first key', 'the first card: a whole dictionary', 'the number of cards'], a: 1 }
+  { skill: 'cards', q: 'Which one is a correct dictionary?', opts: ['{"name": "Josh Allen", "number": 17}', '["name": "Josh Allen", "number": 17]', '{"name" = "Josh Allen", "number" = 17}'], a: 0,
+    tips: ['', 'Square brackets make a list, and a list has no keys. A dictionary needs curly brackets <code>{ }</code>. This one gives a red error.', 'Close! The curly brackets are right, but a key and its value are joined by a colon <code>:</code>, not <code>=</code>.'],
+    why: 'A dictionary has curly brackets <code>{ }</code>. Each pair is a key, a colon and a value, with a comma after each pair.' },
+  { skill: 'keys', q: 'What prints?', code: 'card = {"name": "Lamar Jackson", "team": "Ravens"}\nprint(card["team"])', opts: ['team', 'Ravens', 'Lamar Jackson'], a: 1,
+    tips: ['<code>"team"</code> is the key. It unlocks the value, and the value is what gets printed.', '', 'Lamar Jackson goes with the key <code>"name"</code>. We asked for <code>"team"</code>.'],
+    why: '<code>card["team"]</code> means "from <code>card</code>, give me the value that goes with the key <code>"team"</code>". That value is Ravens.' },
+  { skill: 'keys', q: 'What happens?', code: 'card = {"name": "Lamar Jackson"}\nprint(card["number"])', opts: ['it prints 0', 'it prints nothing', 'a red KeyError'], a: 2,
+    tips: ['Python does not make up a value. There is no <code>"number"</code> on this card at all.', 'Python does not stay quiet. When a key is missing, it stops with a red error.', ''],
+    why: 'The card has only one key: <code>"name"</code>. Python cannot find <code>"number"</code>, so it shows a <code>KeyError</code>: "I cannot find that key".' },
+  { skill: 'keys', q: 'The card already has a "team". What does this line do?', code: 'card["team"] = "Eagles"', opts: ['changes the team to Eagles', 'adds a second team', 'gives a red error'], a: 0,
+    tips: ['', 'A key can only be on the card once. Python replaces the old value instead of adding a second one.', 'No error. Square brackets with <code>=</code> is how you add or change a fact on a card.'],
+    why: '<code>"team"</code> is already on the card, so Python replaces the old value with Eagles. A new key would be added instead.' },
+  { skill: 'lookup', q: 'What prints?', code: 'teams = {"KC": "Chiefs", "GB": "Packers"}\nprint("DAL" in teams)', opts: ['True', 'False', 'Cowboys'], a: 1,
+    tips: ['The keys here are only <code>"KC"</code> and <code>"GB"</code>. <code>"DAL"</code> is not one of them.', '', '<code>in</code> never gives back a name. It only answers <code>True</code> or <code>False</code>.'],
+    why: 'With a dictionary, <code>in</code> asks "is this key in it?" The keys are KC and GB, not DAL, so the answer is <code>False</code>.' },
+  { skill: 'deck', q: 'deck is a list of cards. What is deck[0]?', opts: ['the first key', 'the first card: a whole dictionary', 'the number of cards'], a: 1,
+    tips: ['<code>deck</code> is a list, so <code>[0]</code> is a spot number, not a key. It gives the thing at spot 0.', '', 'Counting is the job of <code>len(deck)</code>. <code>[0]</code> picks one thing from the list.'],
+    why: 'A deck is a list with dictionaries inside. <code>deck[0]</code> is spot 0, the first card, and that card is a whole dictionary.' }
 ];
 
 registerLab('nfl', 7, {

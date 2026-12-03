@@ -102,12 +102,24 @@ const LAB9 = [
 ];
 
 const REVIEW9 = [
-  { skill: 'bars', q: 'Which line draws a bar chart?', opts: ['plt.bar(names, numbers)', 'plt.plot(names, numbers)', 'print(names, numbers)'], a: 0 },
-  { skill: 'bars', q: 'The names list has 4 players and the numbers list has 3 numbers. What happens?', opts: ['3 bars are drawn', 'a red ValueError', 'the last bar is 0'], a: 1 },
-  { skill: 'labels', q: 'Which line writes words along the LEFT side of a chart?', opts: ['plt.title("Yards")', 'plt.xlabel("Yards")', 'plt.ylabel("Yards")'], a: 2 },
-  { skill: 'lines', q: 'You want to show how one player changed over 8 seasons. Which chart fits best?', opts: ['a line chart', 'a bar chart of 3 players', 'no chart, just print'], a: 0 },
-  { skill: 'lines', q: 'On a season-by-season line chart, the line goes UP from 2021 to 2022. What does that mean?', opts: ['he had less of that stat in 2022', 'he had more of that stat in 2022', 'he changed teams'], a: 1 },
-  { skill: 'compare', q: 'Two lines on one chart. What makes the little box that says who is who?', opts: ['plt.show()', 'plt.legend()', 'plt.title()'], a: 1 }
+  { skill: 'bars', q: 'Which line draws a bar chart?', opts: ['plt.bar(names, numbers)', 'plt.plot(names, numbers)', 'print(names, numbers)'], a: 0,
+    tips: ['', '<code>plt.plot</code> draws a <b>line</b> that joins the dots. It is the line chart from Part 3, not bars.', '<code>print</code> only shows the two lists as words and numbers. It does not draw any picture.'],
+    why: '<code>plt.bar</code> draws one bar for each name. The first list goes along the bottom, and the second list says how tall each bar is.' },
+  { skill: 'bars', q: 'The names list has 4 players and the numbers list has 3 numbers. What happens?', opts: ['3 bars are drawn', 'a red ValueError', 'the last bar is 0'], a: 1,
+    tips: ['Python does not quietly drop a name. It stops and shows a red error instead.', '', 'Python does not make up a 0 for the missing number. It stops with a red error.'],
+    why: 'Python does not know how tall to make the 4th bar, so it stops with <code>ValueError: shape mismatch</code>. The two lists must be the same length.' },
+  { skill: 'labels', q: 'Which line writes words along the LEFT side of a chart?', opts: ['plt.title("Yards")', 'plt.xlabel("Yards")', 'plt.ylabel("Yards")'], a: 2,
+    tips: ['<code>plt.title</code> writes on <b>top</b> of the chart, not on the side.', 'Close! <code>plt.xlabel</code> writes along the <b>bottom</b>: the x side.', ''],
+    why: 'The left side is the <b>y</b> side, so <code>plt.ylabel</code> writes there. The bottom is the x side, and the title goes on top.' },
+  { skill: 'lines', q: 'You want to show how one player changed over 8 seasons. Which chart fits best?', opts: ['a line chart', 'a bar chart of 3 players', 'no chart, just print'], a: 0,
+    tips: ['', 'A bar chart of players answers "who has more?" Your question is about one player over time.', 'Printing gives a pile of numbers. A picture shows the ups and downs in one look.'],
+    why: 'A line chart answers "how did it change over time?" Each season gets a dot, and the line shows when the player went up or down.' },
+  { skill: 'lines', q: 'On a season-by-season line chart, the line goes UP from 2021 to 2022. What does that mean?', opts: ['he had less of that stat in 2022', 'he had more of that stat in 2022', 'he changed teams'], a: 1,
+    tips: ['Backwards! A higher dot means a bigger number. Going down would mean less.', '', 'The chart only shows one stat, season by season. It says nothing about his team.'],
+    why: 'Higher on the chart means a bigger number. The line goes up, so the 2022 dot is higher: he had more of that stat than in 2021.' },
+  { skill: 'compare', q: 'Two lines on one chart. What makes the little box that says who is who?', opts: ['plt.show()', 'plt.legend()', 'plt.title()'], a: 1,
+    tips: ['<code>plt.show()</code> says "done, show the picture". It does not add the box.', '', '<code>plt.title()</code> writes words on top of the chart. It does not say which color is who.'],
+    why: '<code>plt.legend()</code> draws the box, like the one on a map. It uses the <code>label="..."</code> you gave each <code>plt.plot</code>.' }
 ];
 
 registerLab('nfl', 9, {

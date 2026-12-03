@@ -113,12 +113,24 @@ const LAB8 = [
 ];
 
 const REVIEW8 = [
-  { skill: 'input', q: 'What does input( ) always hand back?', opts: ['a number', 'text', 'True or False'], a: 1 },
-  { skill: 'input', q: 'You type 5 in the answer box. What prints?', code: 'n = input("Number? ")\nprint(n + n)', opts: ['10', '55', 'a red error'], a: 1 },
-  { skill: 'random', q: 'Which line lets Python pick one player from the list team?', opts: ['random.choice(team)', 'team.random()', 'pick(team)'], a: 0 },
-  { skill: 'loops', q: 'How many numbers does this print?', code: 'downs = 1\nwhile downs <= 4:\n    print(downs)\n    downs = downs + 1', opts: ['3', '4', 'it never stops'], a: 1 },
-  { skill: 'loops', q: 'What does != ask?', opts: ['are these the same?', 'are these NOT the same?', 'is the left one bigger?'], a: 1 },
-  { skill: 'game', q: 'Why does the quiz count the tries?', opts: ['so the loop always stops', 'to make Python faster', 'because input( ) needs a number'], a: 0 }
+  { skill: 'input', q: 'What does input( ) always hand back?', opts: ['a number', 'text', 'True or False'], a: 1,
+    tips: ['Even when you type digits, <code>input( )</code> hands back text. To get a number, you wrap it in <code>int( )</code>.', '', '<code>input( )</code> hands back whatever you typed, as text. True or False comes from questions like <code>==</code> or <code>!=</code>.'],
+    why: '<code>input( )</code> always hands back <b>text</b>, even if you type 4. That is why we wrap it in <code>int( )</code> when we want to do math.' },
+  { skill: 'input', q: 'You type 5 in the answer box. What prints?', code: 'n = input("Number? ")\nprint(n + n)', opts: ['10', '55', 'a red error'], a: 1,
+    tips: ['That would need numbers. But <code>input( )</code> hands back the text "5", and <code>+</code> glues text together.', '', 'No error. Python is happy to put two pieces of text together with <code>+</code>.'],
+    why: '<code>n</code> holds the text "5", not the number 5. <code>+</code> glues text together, so "5" + "5" is "55".' },
+  { skill: 'random', q: 'Which line lets Python pick one player from the list team?', opts: ['random.choice(team)', 'team.random()', 'pick(team)'], a: 0,
+    tips: ['', 'A list does not have a <code>random</code> command. The picking command lives in the <code>random</code> toolbox, so the toolbox name comes first.', 'Python has no machine called <code>pick</code>, so this is a red error. The picking command is <code>choice</code>, from the <code>random</code> toolbox.'],
+    why: 'The dot means "from that toolbox": from <code>random</code>, use <code>choice</code> on the list <code>team</code>. It pulls one name out of the hat.' },
+  { skill: 'loops', q: 'How many numbers does this print?', code: 'downs = 1\nwhile downs <= 4:\n    print(downs)\n    downs = downs + 1', opts: ['3', '4', 'it never stops'], a: 1,
+    tips: ['Close! <code>&lt;=</code> means "smaller, or the same", so the loop also runs when <code>downs</code> is 4.', '', 'It does stop. <code>downs = downs + 1</code> makes <code>downs</code> grow, and at 5 the question turns False.'],
+    why: 'It prints 1, 2, 3 and 4. When <code>downs</code> reaches 5, <code>5 &lt;= 4</code> is False, so the loop stops. That is 4 numbers.' },
+  { skill: 'loops', q: 'What does != ask?', opts: ['are these the same?', 'are these NOT the same?', 'is the left one bigger?'], a: 1,
+    tips: ['That is <code>==</code>, with two equals signs. <code>!=</code> is its opposite.', '', 'That is <code>&gt;</code>. <code>!=</code> does not care which one is bigger, only whether they are different.'],
+    why: '<code>!=</code> asks "are these NOT the same?" So <code>"Josh Allen" != "Joe Burrow"</code> is True, and <code>"Josh Allen" != "Josh Allen"</code> is False.' },
+  { skill: 'game', q: 'Why does the quiz count the tries?', opts: ['so the loop always stops', 'to make Python faster', 'because input( ) needs a number'], a: 0,
+    tips: ['', 'Counting does not make Python faster. The count is there so the loop has a way to end.', '<code>input( )</code> does not need a number. It just asks a question and hands back what you typed.'],
+    why: 'If you never guess right, <code>guess != answer</code> stays True forever. <code>tries &lt; max_tries</code> turns False when the tries run out, so the loop always stops.' }
 ];
 
 registerLab('nfl', 8, {

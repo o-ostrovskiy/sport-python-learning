@@ -90,12 +90,24 @@ const LAB5 = [
       return { ok: true, msg: `${esc(n)} in ${esc(String(y))}: ${(await q('len(yards_list)'))} games, ${(await q('int(total)')).toLocaleString('en-US')} yards, ${(await q('int(big_games)'))} big games. A list, a loop, a running total and a counter: that is a whole program. Final whistle! 🏆` }; } }
 ];
 const REVIEW5 = [
-  { skill: 'loops', q: 'How many lines does this print?', code: 'team = ["Allen", "Cook", "Kincaid"]\nfor player in team:\n    print(player)\nprint("Go Bills!")', opts: ['3', '4', '6'], a: 1 },
-  { skill: 'loops', q: 'What is wrong here?', code: 'for player in team:\nprint(player)', opts: ['the print line is not indented', 'player needs quotes', 'nothing, it is fine'], a: 0 },
-  { skill: 'range', q: 'Which numbers does range(1, 4) count?', opts: ['1, 2, 3, 4', '0, 1, 2, 3', '1, 2, 3'], a: 2 },
-  { skill: 'range', q: 'Which numbers does range(3) count?', opts: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3'], a: 1 },
-  { skill: 'totals', q: 'What prints?', code: 'total = 0\nfor yards in [50, 30, 20]:\n    total = total + yards\nprint(total)', opts: ['20', '100', '50 30 20'], a: 1 },
-  { skill: 'count', q: 'What prints?', code: 'big = 0\nfor yards in [120, 80, 100]:\n    if yards >= 100:\n        big = big + 1\nprint(big)', opts: ['1', '2', '3'], a: 1 }
+  { skill: 'loops', q: 'How many lines does this print?', code: 'team = ["Allen", "Cook", "Kincaid"]\nfor player in team:\n    print(player)\nprint("Go Bills!")', opts: ['3', '4', '6'], a: 1,
+    tips: ['Close! The loop prints 3 names. But the last <code>print</code> runs too, one time, after the loop.', '', 'The last <code>print</code> is not indented, so it is outside the loop. It does not repeat.'],
+    why: 'The indented <code>print</code> repeats once for each of the 3 players. Then <code>print("Go Bills!")</code> runs one time: 3 + 1 = 4 lines.' },
+  { skill: 'loops', q: 'What is wrong here?', code: 'for player in team:\nprint(player)', opts: ['the print line is not indented', 'player needs quotes', 'nothing, it is fine'], a: 0,
+    tips: ['', '<code>player</code> is a locker that the loop fills. With quotes, Python would print the word player every round.', 'Python shows a red <code>IndentationError</code> here. Look at the line under the colon.'],
+    why: 'The colon says "here is what to repeat", so the next line must be pushed in 4 spaces. Without the indent, Python shows an <code>IndentationError</code>.' },
+  { skill: 'range', q: 'Which numbers does range(1, 4) count?', opts: ['1, 2, 3, 4', '0, 1, 2, 3', '1, 2, 3'], a: 2,
+    tips: ['Close! <code>range</code> stops <b>before</b> the stop number, so 4 is left out.', 'The first number, 1, tells <code>range</code> where to start. So it starts at 1, not 0.', ''],
+    why: '<code>range(1, 4)</code> starts at 1 and stops <b>before</b> 4. So it counts 1, 2, 3.' },
+  { skill: 'range', q: 'Which numbers does range(3) count?', opts: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3'], a: 1,
+    tips: ['With only one number, <code>range</code> starts at 0, not 1. Python counts from 0.', '', 'That is 4 numbers. <code>range(3)</code> gives exactly 3, and it stops before 3.'],
+    why: '<code>range(3)</code> means "3 numbers, starting at 0". So it counts 0, 1, 2.' },
+  { skill: 'totals', q: 'What prints?', code: 'total = 0\nfor yards in [50, 30, 20]:\n    total = total + yards\nprint(total)', opts: ['20', '100', '50 30 20'], a: 1,
+    tips: ['20 is only the last game. <code>total = total + yards</code> keeps what was in the locker and adds the new yards.', '', 'The <code>print</code> is not indented, so it runs once, after the loop. It shows only the final total.'],
+    why: 'The locker starts at 0 and grows each round: 0 + 50 = 50, then 50 + 30 = 80, then 80 + 20 = 100.' },
+  { skill: 'count', q: 'What prints?', code: 'big = 0\nfor yards in [120, 80, 100]:\n    if yards >= 100:\n        big = big + 1\nprint(big)', opts: ['1', '2', '3'], a: 1,
+    tips: ['Close! 100 counts too: <code>&gt;=</code> means "at least", and 100 is at least 100.', '', '80 is not at least 100, so the <code>if</code> is False for that game and the counter does not grow.'],
+    why: '120 is at least 100: add 1. 80 is not: skip. 100 is at least 100: add 1. So <code>big</code> is 2.' }
 ];
 
 registerLab('nfl', 5, {

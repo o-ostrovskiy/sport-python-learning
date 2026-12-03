@@ -116,12 +116,24 @@ const LAB2 = [
       return { ok: true, msg: 'Argument settled, with evidence! Case closed, Detective. 🕵️' }; } }
 ];
 const REVIEW2 = [
-  { skill: 'text', q: 'What prints?', code: 'team = "Bills"\nprint("team")', opts: ['Bills', 'team', 'a red error'], a: 1 },
-  { skill: 'text', q: 'What prints?', code: 'print("20" + "5")', opts: ['25', '205', 'a red error'], a: 1 },
-  { skill: 'tables', q: 'Which line shows two columns of the table?', opts: ['stats["season", "week"]', 'stats[["season", "week"]]', 'stats("season", "week")'], a: 1 },
-  { skill: 'filter', q: 'Which symbol ASKS "are these the same?"', opts: ['=', '==', '"'], a: 1 },
-  { skill: 'filter', q: 'What does this line put into games?', code: 'games = stats[stats["player_display_name"] == name]', opts: ['only the rows of one player', 'only the column of names', 'True or False'], a: 0 },
-  { skill: 'stats', q: 'Which one finds a player\'s best game?', opts: ['games[stat].mean()', 'len(games)', 'games[stat].max()'], a: 2 }
+  { skill: 'text', q: 'What prints?', code: 'team = "Bills"\nprint("team")', opts: ['Bills', 'team', 'a red error'], a: 1,
+    tips: ['Look at the quotes: <code>"team"</code>. With quotes, Python does not open the locker. It shows the word itself.', '', 'No error here. Text in quotes is always fine, so Python just shows it.'],
+    why: 'The quotes make <code>"team"</code> plain text, so Python does not open the locker. It prints the word team.' },
+  { skill: 'text', q: 'What prints?', code: 'print("20" + "5")', opts: ['25', '205', 'a red error'], a: 1,
+    tips: ['That would be math with numbers. But <code>"20"</code> and <code>"5"</code> are in quotes, so they are text, not numbers.', '', 'No error here. Adding two pieces of text is allowed: Python glues them together.'],
+    why: 'The quotes make both of them text. <code>+</code> on text glues the pieces together: 20 and 5 make 205.' },
+  { skill: 'tables', q: 'Which line shows two columns of the table?', opts: ['stats["season", "week"]', 'stats[["season", "week"]]', 'stats("season", "week")'], a: 1,
+    tips: ['Without the inside brackets, Python looks for <b>one</b> column with a strange double name. It finds none and shows a <code>KeyError</code>.', '', 'Round brackets are for commands, like <code>print( )</code>. To pick from a table, you need square brackets.'],
+    why: 'The inside <code>[ ]</code> is a list of two column names. The outside <code>[ ]</code> picks those columns from the table.' },
+  { skill: 'filter', q: 'Which symbol ASKS "are these the same?"', opts: ['=', '==', '"'], a: 1,
+    tips: ['One <code>=</code> does not ask anything. It puts something into a locker.', '', 'Quotes mark text. They tell Python where the text starts and ends.'],
+    why: 'Two equals signs <code>==</code> ask a question. Python answers <code>True</code> (yes) or <code>False</code> (no).' },
+  { skill: 'filter', q: 'What does this line put into games?', code: 'games = stats[stats["player_display_name"] == name]', opts: ['only the rows of one player', 'only the column of names', 'True or False'], a: 0,
+    tips: ['', 'The column of names is only used to ask the question. The table you get back keeps all its columns.', 'Close! The inside part makes the True and False answers. Then the outside brackets use them to keep rows.'],
+    why: 'Read it from the inside out: ask every row "is this my player?", keep the rows that said <code>True</code>, and put that smaller table into <code>games</code>.' },
+  { skill: 'stats', q: 'Which one finds a player\'s best game?', opts: ['games[stat].mean()', 'len(games)', 'games[stat].max()'], a: 2,
+    tips: ['<code>.mean()</code> finds the average: a normal game, not his best one.', '<code>len</code> counts the rows. It tells you how many games he played.', ''],
+    why: '<code>.max()</code> finds the biggest number in the column. The biggest number of yards is his best game.' }
 ];
 
 registerLab('nfl', 2, {

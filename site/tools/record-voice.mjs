@@ -109,6 +109,7 @@ for (const name of labs) {
     for (const h of c.hints || []) add(name, h, 'warm');
     for (const t of c.tips || []) if (t) add(name, t, 'gentle');
   }
+  for (const r of lab.review || []) for (const t of r.tips || []) if (t) add(name, t, 'gentle');   // said after a wrong film review pick
   const m = msgText(src); for (const t of m.out) add(name, t.text, t.style);
   report.push({ name, lines: lines.length - before, whole: m.whole, partly: m.partly, live: m.live });
 }

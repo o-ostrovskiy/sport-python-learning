@@ -165,12 +165,24 @@ print("Seasons with", big, "or more:", count)`,
       return { ok: true, msg: `${esc(String((await q('str(player)'))))}: ${(await q('len(seasons)'))} seasons and ${(await q('int(total)'))} home runs. The loop does not care if it is 9 seasons or 23: it is the same few lines. That's the ballgame!` }; } }
 ];
 const REVIEW = [
-  { skill: 'loops', q: 'How many times does this print "Go!"?', code: 'team = ["Judge", "Soto", "Ohtani"]\nfor player in team:\n    print("Go!")', opts: ['1', '3', '0'], a: 1 },
-  { skill: 'loops', q: 'Which lines does a for loop repeat?', opts: ['every line below it', 'only the pushed-in lines', 'only the first line'], a: 1 },
-  { skill: 'range', q: 'Which one counts 1, 2, 3 … 9?', opts: ['range(9)', 'range(1, 9)', 'range(1, 10)'], a: 2 },
-  { skill: 'totals', q: 'What prints?', code: 'total = 0\nfor runs in [2, 0, 3]:\n    total = total + runs\nprint(total)', opts: ['3', '5', '203'], a: 1 },
-  { skill: 'totals', q: 'What must come BEFORE the loop for a running total?', opts: ['total = 0', 'print(total)', 'total = total + runs'], a: 0 },
-  { skill: 'counting', q: 'What prints?', code: 'count = 0\nfor hr in [52, 27, 39]:\n    if hr >= 30:\n        count = count + 1\nprint(count)', opts: ['3', '118', '2'], a: 2 }
+  { skill: 'loops', q: 'How many times does this print "Go!"?', code: 'team = ["Judge", "Soto", "Ohtani"]\nfor player in team:\n    print("Go!")', opts: ['1', '3', '0'], a: 1,
+    tips: ['The <code>print</code> line is pushed in, so it is inside the loop. The loop runs it once for each player, not just once.', '', 'The loop does not skip anything. The team has 3 players, so the pushed-in line runs 3 times.'],
+    why: 'The loop takes one trip for each player in the list. There are 3 players, so the pushed-in <code>print("Go!")</code> runs 3 times.' },
+  { skill: 'loops', q: 'Which lines does a for loop repeat?', opts: ['every line below it', 'only the pushed-in lines', 'only the first line'], a: 1,
+    tips: ['A line that is not pushed in is outside the loop. Python runs it once, after all the trips are done, like <code>print("Play ball!")</code>.', '', 'The loop repeats every pushed-in line under the <code>for</code> line, not just the first one.'],
+    why: 'The pushed-in lines under <code>for ... :</code> are the inside of the loop. Python repeats all of them, then moves on to the next line that is not pushed in.' },
+  { skill: 'range', q: 'Which one counts 1, 2, 3 … 9?', opts: ['range(9)', 'range(1, 9)', 'range(1, 10)'], a: 2,
+    tips: ['<code>range(9)</code> gives 9 numbers, but it starts at 0: 0, 1, 2 … 8.', 'Close! <code>range</code> stops <b>before</b> the second number, so this one ends at 8.', ''],
+    why: '<code>range(1, 10)</code> starts at 1 and stops before 10. So the last number is 9.' },
+  { skill: 'totals', q: 'What prints?', code: 'total = 0\nfor runs in [2, 0, 3]:\n    total = total + runs\nprint(total)', opts: ['3', '5', '203'], a: 1,
+    tips: ['3 is only the last number. Each time around, the loop adds to what is already in <code>total</code>, so nothing gets lost.', '', 'Python does real math with numbers. It does not glue the digits together.'],
+    why: 'The running total grows each time: 0 + 2 = 2, then 2 + 0 = 2, then 2 + 3 = 5. <code>print(total)</code> shows 5.' },
+  { skill: 'totals', q: 'What must come BEFORE the loop for a running total?', opts: ['total = 0', 'print(total)', 'total = total + runs'], a: 0,
+    tips: ['', 'You cannot print <code>total</code> before there is anything in the box. The print goes after the loop, to show the final score.', 'This line goes <b>inside</b> the loop, so it adds each number. Before the loop, there is no <code>total</code> box to add to yet.'],
+    why: 'A running total starts like an empty scoreboard. <code>total = 0</code> makes the box first, and then the loop adds each number to it.' },
+  { skill: 'counting', q: 'What prints?', code: 'count = 0\nfor hr in [52, 27, 39]:\n    if hr >= 30:\n        count = count + 1\nprint(count)', opts: ['3', '118', '2'], a: 2,
+    tips: ['The <code>if</code> lets only the big seasons through. 27 is less than 30, so that season is not counted.', 'That is 52 + 27 + 39 added up. But the loop adds <b>1</b> each time, not the home runs.', ''],
+    why: 'The loop adds 1 only when <code>hr >= 30</code>. 52 counts, 27 does not, 39 counts. So <code>count</code> ends at 2.' }
 ];
 
 registerLab('mlb', 5, {

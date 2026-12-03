@@ -148,12 +148,24 @@ const CELLS = [
 ];
 
 const REVIEW = [
-  { skill: 'question', q: 'Which question can the stats answer?', opts: ['Who is the nicest player?', 'Who stole more bases: Rickey Henderson or Lou Brock?', 'Who is the best?'], a: 1 },
-  { skill: 'question', q: 'Python finds 0 rows for "aaron judge". Why?', opts: ['He never played', 'The capital letters are missing', 'The table is empty'], a: 1 },
-  { skill: 'numbers', q: 'On a player card, what does "best" hold?', opts: ['all his seasons added up', 'his biggest single season', 'how many seasons he played'], a: 1 },
-  { skill: 'deeper', q: 'Player A has the bigger total. Player B had more big seasons. Who was better?', opts: ['A, the total is all that counts', 'B, big seasons are all that counts', 'It depends what you mean, so say both'], a: 2 },
-  { skill: 'deeper', q: 'What prints?', code: 'count = 0\nfor hr in [45, 12, 40]:\n    if hr >= 40:\n        count = count + 1\nprint(count)', opts: ['1', '2', '97'], a: 1 },
-  { skill: 'answer', q: 'What does a good answer need?', opts: ['Only a name', 'Who, and the numbers that prove it', 'As many words as possible'], a: 1 }
+  { skill: 'question', q: 'Which question can the stats answer?', opts: ['Who is the nicest player?', 'Who stole more bases: Rickey Henderson or Lou Brock?', 'Who is the best?'], a: 1,
+    tips: ['"Nicest" is an opinion. There is no column for nice in the stats.', '', 'Best at what? Home runs? Stolen bases? It is too fuzzy, because it does not say what to count.'],
+    why: 'A good question has two players and one thing to count. Stolen bases are a column in the stats (<code>"SB"</code>), so Python can add them up.' },
+  { skill: 'question', q: 'Python finds 0 rows for "aaron judge". Why?', opts: ['He never played', 'The capital letters are missing', 'The table is empty'], a: 1,
+    tips: ['He did play: the table has 11 seasons for <code>"Aaron Judge"</code>. Python just did not find this spelling.', '', 'The table is full: other names work fine. The problem is how this name is written.'],
+    why: 'Python matches names exactly, and capital letters matter. <code>"aaron judge"</code> is not the same as <code>"Aaron Judge"</code>, so no row matches.' },
+  { skill: 'numbers', q: 'On a player card, what does "best" hold?', opts: ['all his seasons added up', 'his biggest single season', 'how many seasons he played'], a: 1,
+    tips: ['That is <code>"total"</code>, made with <code>.sum()</code>.', '', 'That is <code>"seasons"</code>, made with <code>len(rows)</code>.'],
+    why: '<code>"best"</code> comes from <code>.max()</code>, which finds the biggest number in the column. So it is his biggest single season, like Ruth\'s 60.' },
+  { skill: 'deeper', q: 'Player A has the bigger total. Player B had more big seasons. Who was better?', opts: ['A, the total is all that counts', 'B, big seasons are all that counts', 'It depends what you mean, so say both'], a: 2,
+    tips: ['The total is true, but it is only one number. Aaron had the bigger total, yet Ruth had more big seasons.', 'Big seasons tell only one part of the story. The total is true too.', ''],
+    why: 'The two numbers tell different stories, like Aaron and Ruth. An honest answer says both: "it depends what you mean by better".' },
+  { skill: 'deeper', q: 'What prints?', code: 'count = 0\nfor hr in [45, 12, 40]:\n    if hr >= 40:\n        count = count + 1\nprint(count)', opts: ['1', '2', '97'], a: 1,
+    tips: ['Close! <code>&gt;=</code> means "40 or more", so 40 counts too, not just 45.', '', 'That is 45 + 12 + 40 added up. But the counter adds <b>1</b> each time, not the home runs.'],
+    why: 'The counter adds 1 only when <code>hr &gt;= 40</code>. 45 counts, 12 does not, 40 counts. So <code>count</code> ends at 2.' },
+  { skill: 'answer', q: 'What does a good answer need?', opts: ['Only a name', 'Who, and the numbers that prove it', 'As many words as possible'], a: 1,
+    tips: ['A name alone is not proof. Anybody can say a name. The numbers show why.', '', 'More words do not make an answer better. Short is fine, if it says who and gives the numbers.'],
+    why: 'A good answer says <b>who</b> and gives the numbers that prove it, like "Aaron hit more in total, 755 to 714".' }
 ];
 
 registerLab('mlb', 10, {

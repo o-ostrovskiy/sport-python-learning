@@ -117,12 +117,24 @@ const CELLS = [
 ];
 
 const REVIEW = [
-  { skill: 'input', q: 'What does input( ) always hand back?', opts: ['a number', 'text', 'True or False'], a: 1 },
-  { skill: 'input', q: 'You type 5 in the answer box. What prints?', code: 'runs = int(input("Runs? "))\nprint(runs + 1)', opts: ['51', '6', 'a red error'], a: 1 },
-  { skill: 'loops', q: 'How many times does this print "Pitch"?', code: 'pitches = 0\nwhile pitches < 2:\n    print("Pitch")\n    pitches = pitches + 1', opts: ['1', '2', '3'], a: 1 },
-  { skill: 'loops', q: 'What makes a while loop run forever?', opts: ['Nothing inside it changes the thing in its question', 'It has too many lines', 'It uses input( )'], a: 0 },
-  { skill: 'random', q: 'What does random.choice(lineup) do?', opts: ['sorts the lineup', 'picks one player from the lineup by surprise', 'counts the players'], a: 1 },
-  { skill: 'game', q: 'Why do we write str(45) before gluing it into a clue with + ?', opts: ['to make the number bigger', 'because + can only glue text to text', 'to round the number'], a: 1 }
+  { skill: 'input', q: 'What does input( ) always hand back?', opts: ['a number', 'text', 'True or False'], a: 1,
+    tips: ['Even when you type 62, Python gets the text <code>"62"</code>. You need <code>int( )</code> to turn it into a number.', '', '<code>input( )</code> hands back whatever you typed, as text. True or False comes from questions like <code>==</code> or <code>in</code>.'],
+    why: '<code>input( )</code> always hands back text, even if you type digits. That is why we wrap it in <code>int( )</code> before doing math.' },
+  { skill: 'input', q: 'You type 5 in the answer box. What prints?', code: 'runs = int(input("Runs? "))\nprint(runs + 1)', opts: ['51', '6', 'a red error'], a: 1,
+    tips: ['<code>int( )</code> already turned the text into the number 5, so <code>+</code> does real math. It does not glue.', '', 'Close! Without <code>int( )</code> you would get a red error. But <code>int( )</code> is there, so the math works.'],
+    why: 'Read it from the inside out: <code>input</code> gets the text "5", <code>int</code> makes it the number 5, and 5 + 1 = 6.' },
+  { skill: 'loops', q: 'How many times does this print "Pitch"?', code: 'pitches = 0\nwhile pitches < 2:\n    print("Pitch")\n    pitches = pitches + 1', opts: ['1', '2', '3'], a: 1,
+    tips: ['After the first lap, <code>pitches</code> is 1. Is 1 less than 2? Yes, so Python goes around again.', '', 'When <code>pitches</code> reaches 2, "is 2 less than 2?" is False, so the loop stops before a third lap.'],
+    why: 'Before each lap Python asks "is <code>pitches &lt; 2</code>?" At 0: yes, print. At 1: yes, print. At 2: no, stop. That is 2 prints.' },
+  { skill: 'loops', q: 'What makes a while loop run forever?', opts: ['Nothing inside it changes the thing in its question', 'It has too many lines', 'It uses input( )'], a: 0,
+    tips: ['', 'A loop can have many lines and still stop. What matters is whether its question ever turns False.', 'Your guessing game used <code>input( )</code> inside a <code>while</code>, and it stopped when the tries ran out.'],
+    why: 'A <code>while</code> loop asks its question before every lap. If nothing inside changes the answer, like <code>strikes</code> staying 0, the question is always True and it never stops.' },
+  { skill: 'random', q: 'What does random.choice(lineup) do?', opts: ['sorts the lineup', 'picks one player from the lineup by surprise', 'counts the players'], a: 1,
+    tips: ['Sorting is the job of <code>sort_values</code>. <code>random.choice</code> does not change the order.', '', 'Counting is the job of <code>len( )</code>. <code>random.choice</code> hands back one name, not a number.'],
+    why: '<code>random.choice( )</code> picks one thing from a list, like pulling a name out of a hat. Nobody knows ahead of time which one comes out.' },
+  { skill: 'game', q: 'Why do we write str(45) before gluing it into a clue with + ?', opts: ['to make the number bigger', 'because + can only glue text to text', 'to round the number'], a: 1,
+    tips: ['<code>str( )</code> does not change the number. 45 stays 45, it just becomes the text "45".', '', 'Rounding is the job of <code>round( )</code>. <code>str( )</code> only turns a number into text.'],
+    why: '<code>+</code> cannot glue a number to text: Python shows a red error. <code>str(45)</code> turns 45 into the text "45", so the gluing works.' }
 ];
 
 registerLab('mlb', 8, {

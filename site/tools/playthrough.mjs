@@ -49,11 +49,15 @@ try {
         await page.waitForFunction(k => document.querySelectorAll('#nb .cell')[k - 1].classList.contains('done'), k, { timeout: 15000 })
           .catch(async () => { throw new Error(`play ${k} not done: ${await cell.locator('.out').innerText().catch(() => '')} / coach: ${await page.locator('#say').innerText()}`); });
       }
-      // The film review: answer every question right, then the trophy.
+      // The film review: miss the first question on purpose, answer the rest right, then the trophy.
       await page.locator('#say .go').click();
       const rv = await page.evaluate(() => seasonState.REVIEW.map(r => r.a));
-      for (const a of rv) { await page.locator(`#film .opt[data-i="${a}"]:not([disabled])`).click(); await page.waitForTimeout(1500); }
-      await page.waitForFunction(() => /TODAY YOU LEARNED/.test(document.querySelector('#film')?.textContent || ''), null, { timeout: 10000 });
+      for (const [q, a] of rv.entries()) {
+        await page.locator(`#film .opt[data-i="${q ? a : (a + 1) % 3}"]:not([disabled])`).click();
+        await page.locator('#film .why').waitFor();
+        await page.locator('#say .go').click();
+      }
+      await page.waitForFunction(() => /TODAY YOU LEARNED[\s\S]*WORTH ANOTHER LOOK/.test(document.querySelector('#film')?.textContent || ''), null, { timeout: 10000 });
       const charts = await page.locator('#nb .out img').count();
       if (errors.length) throw new Error('page errors: ' + errors.join(' | '));
       console.log(`✓ ${name}  (${n} plays${charts ? `, ${charts} charts` : ''})`);

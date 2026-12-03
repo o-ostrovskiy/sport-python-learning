@@ -116,12 +116,24 @@ const CELLS = [
         : `Argument settled: ${esc(t1 > t2 ? p1 : p2)} wins, ${Math.max(t1, t2).toLocaleString('en-US')} ${STAT_WORDS[s]} to ${Math.min(t1, t2).toLocaleString('en-US')}. Case closed, Detective!` }; } }
 ];
 const REVIEW = [
-  { skill: 'print', q: 'What prints?', code: 'player = "Juan Soto"\nprint("player")', opts: ['Juan Soto', 'player', 'a red error'], a: 1 },
-  { skill: 'print', q: 'What prints?', code: 'print("20" + "5")', opts: ['25', '205', 'a red error'], a: 1 },
-  { skill: 'brackets', q: 'Which line shows two columns of the table?', opts: ['stats["season", "HR"]', 'stats[["season", "HR"]]', 'stats("season", "HR")'], a: 1 },
-  { skill: 'ask', q: 'Which line ASKS a question?', opts: ['team = "Cubs"', 'team == "Cubs"', 'print("Cubs")'], a: 1 },
-  { skill: 'ask', q: 'What does this keep?', code: 'stats[stats["name"] == "Mookie Betts"]', opts: ['only the name column', 'only the rows where the name is Mookie Betts', 'the first 5 rows'], a: 1 },
-  { skill: 'stats', q: 'Which one finds a player\'s biggest home run season?', opts: ['seasons["HR"].max()', 'seasons["HR"].mean()', 'len(seasons)'], a: 0 }
+  { skill: 'print', q: 'What prints?', code: 'player = "Juan Soto"\nprint("player")', opts: ['Juan Soto', 'player', 'a red error'], a: 1,
+    tips: ['Look closely: <code>"player"</code> has quotes here. With quotes Python does not open the box.', '', 'No error. Text in quotes is fine to print. It just shows the word itself.'],
+    why: 'Quotes mean "these exact letters". So Python shows the word player, not what is inside the box.' },
+  { skill: 'print', q: 'What prints?', code: 'print("20" + "5")', opts: ['25', '205', 'a red error'], a: 1,
+    tips: ['That would be math with numbers. But <code>"20"</code> and <code>"5"</code> are in quotes, so they are text.', '', 'No error. Python is happy to put two pieces of text together with <code>+</code>.'],
+    why: 'Both are text in quotes, so <code>+</code> glues them together: "20" and "5" make 205. Like <code>"100" + "50"</code> made 10050.' },
+  { skill: 'brackets', q: 'Which line shows two columns of the table?', opts: ['stats["season", "HR"]', 'stats[["season", "HR"]]', 'stats("season", "HR")'], a: 1,
+    tips: ['Close! Without the inside list, Python looks for <b>one</b> column with a strange double name, and shows a red <code>KeyError</code>.', '', 'Round brackets treat the table like a command, and a table is not a command. Python shows a red error.'],
+    why: 'The inside <code>[ ]</code> is a list of two column names. The outside <code>[ ]</code> means "pick from the table".' },
+  { skill: 'ask', q: 'Which line ASKS a question?', opts: ['team = "Cubs"', 'team == "Cubs"', 'print("Cubs")'], a: 1,
+    tips: ['One <code>=</code> <b>puts</b> Cubs into the box. It is an order, not a question.', '', '<code>print</code> just shows the word Cubs on the screen. It does not ask anything.'],
+    why: 'Two equals signs <code>==</code> ask "are these the same?" Python answers <code>True</code> or <code>False</code>, and the box does not change.' },
+  { skill: 'ask', q: 'What does this keep?', code: 'stats[stats["name"] == "Mookie Betts"]', opts: ['only the name column', 'only the rows where the name is Mookie Betts', 'the first 5 rows'], a: 1,
+    tips: ['It keeps <b>all</b> the columns. The name column is only used to ask the question.', '', 'That is <code>.head()</code>. This line keeps every row that said True, however many there are.'],
+    why: 'Read it from the inside out: ask every row "is the name Mookie Betts?", then keep the rows that said True.' },
+  { skill: 'stats', q: 'Which one finds a player\'s biggest home run season?', opts: ['seasons["HR"].max()', 'seasons["HR"].mean()', 'len(seasons)'], a: 0,
+    tips: ['', '<code>.mean()</code> is the average: his normal season, not his best one.', '<code>len</code> counts his rows, so it tells you how many seasons he played, not how many home runs.'],
+    why: '<code>.max()</code> finds the biggest number in the <code>HR</code> column. That is his best home run season.' }
 ];
 
 registerLab('mlb', 2, {

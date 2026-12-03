@@ -111,7 +111,7 @@ body:not(.ask-on) #ask{display:none!important}   /* the question box shows only 
 #nb>*{max-width:760px}
 .md{font-size:18px;line-height:1.55;margin:0 0 14px}
 .md h2{font-size:26px;margin:26px 0 6px}
-.md code,.task code{font-family:"JetBrains Mono",monospace;background:#dbe6fa;padding:1px 6px;border-radius:6px;font-size:.9em}
+.md code,.task code,.why code{font-family:"JetBrains Mono",monospace;background:#dbe6fa;padding:1px 6px;border-radius:6px;font-size:.9em}
 .cell{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 22px;box-shadow:0 5px 0 #d3deef;border:3px solid transparent;transition:opacity .3s}
 .cell.wait{opacity:.4;pointer-events:none;filter:grayscale(.6)}
 .cell.done{border-color:var(--ok)}
@@ -147,6 +147,9 @@ pre.show,.out,code,.guess,.asks .qq,.asks input{font-variant-ligatures:none}
 .opt.right{background:#d9f7e4;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
 .opt.wrong{background:#ffe2df;border-color:var(--red);box-shadow:0 4px 0 var(--red);opacity:.7}
 pre.show{font-family:"JetBrains Mono",monospace;background:var(--ink);color:#e9f1ff;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.5;white-space:pre-wrap}
+.why{margin-top:14px;padding:12px 16px;border-radius:14px;background:#f2f6ff;font-size:17px;line-height:1.45}
+.why p{margin:6px 0}.why b{font-family:"JetBrains Mono",monospace}
+.again{margin-top:16px;padding-top:12px;border-top:2px solid #e3e9f5}
 .rep{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#f2f6ff;margin-bottom:8px;font-size:18px;font-weight:500}
 .rep span{font-size:14px;font-weight:700;padding:4px 12px;border-radius:10px}
 .rep .g{background:#d9f7e4;color:#157a3d}.rep .p{background:#fff1c9;color:#8a6100}.rep .n{background:#ffe2df;color:#b3261e}

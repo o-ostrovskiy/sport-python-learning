@@ -169,12 +169,24 @@ for player in my_team:
       return { ok: true, msg: `Your own card design, with ${n} facts on every card and a machine that prints them. Nice collection!` }; } }
 ];
 const REVIEW = [
-  { skill: 'dict', q: 'Which one is a dictionary?', opts: ['["name", "Aaron Judge"]', '{"name": "Aaron Judge"}', '("name", "Aaron Judge")'], a: 1 },
-  { skill: 'dict', q: 'What prints?', code: 'card = {"name": "Juan Soto", "number": 22}\nprint(card["name"])', opts: ['name', 'Juan Soto', '22'], a: 1 },
-  { skill: 'change', q: 'The card has no key "hits". What does this line do?', code: 'card["hits"] = 150', opts: ['adds a new pair to the card', 'shows a red error', 'nothing'], a: 0 },
-  { skill: 'lookup', q: 'What prints?', code: 'positions = {1: "pitcher", 2: "catcher"}\nprint(3 in positions)', opts: ['True', 'False', 'a red error'], a: 1 },
-  { skill: 'lookup', q: 'What prints?', code: 'spots = {5: "third baseman", 6: "shortstop"}\nprint(spots[5])', opts: ['shortstop', 'third baseman', 'a red error'], a: 1 },
-  { skill: 'build', q: 'How do you make an empty card to fill in later?', opts: ['card = []', 'card = {}', 'card = ""'], a: 1 }
+  { skill: 'dict', q: 'Which one is a dictionary?', opts: ['["name", "Aaron Judge"]', '{"name": "Aaron Judge"}', '("name", "Aaron Judge")'], a: 1,
+    tips: ['Square brackets make a <b>list</b>. This is a list of two words, with no label and no fact.', '', 'Round brackets do not make a dictionary. A dictionary needs curly brackets <code>{ }</code> and a colon between the key and the value.'],
+    why: 'A dictionary uses curly brackets <code>{ }</code> with pairs inside. Here the key is <code>"name"</code>, then a colon, then the value <code>"Aaron Judge"</code>.' },
+  { skill: 'dict', q: 'What prints?', code: 'card = {"name": "Juan Soto", "number": 22}\nprint(card["name"])', opts: ['name', 'Juan Soto', '22'], a: 1,
+    tips: ['<code>"name"</code> is the label you ask with. Python hands back the fact next to it, not the label itself.', '', '22 is the value next to <code>"number"</code>. You asked for <code>"name"</code>.'],
+    why: '<code>card["name"]</code> means "from <code>card</code>, give me the value with the key <code>name</code>". That value is Juan Soto.' },
+  { skill: 'change', q: 'The card has no key "hits". What does this line do?', code: 'card["hits"] = 150', opts: ['adds a new pair to the card', 'shows a red error', 'nothing'], a: 0,
+    tips: ['', 'A <code>KeyError</code> comes when you <b>ask</b> for a missing key. Here one <code>=</code> puts a value <b>in</b>, and that is allowed.', 'The line does change the card. After it runs, the card has one more fact.'],
+    why: '<code>"hits"</code> is a new key, so Python adds the pair <code>"hits": 150</code> to the card. If the key were already there, Python would change its value.' },
+  { skill: 'lookup', q: 'What prints?', code: 'positions = {1: "pitcher", 2: "catcher"}\nprint(3 in positions)', opts: ['True', 'False', 'a red error'], a: 1,
+    tips: ['The keys here are only 1 and 2. There is no key 3 on this card.', '', '<code>in</code> asks a yes-or-no question, so it never stops with a <code>KeyError</code>. It just answers True or False.'],
+    why: 'With a dictionary, <code>in</code> asks "is this key in there?" The keys are 1 and 2, so <code>3 in positions</code> is False.' },
+  { skill: 'lookup', q: 'What prints?', code: 'spots = {5: "third baseman", 6: "shortstop"}\nprint(spots[5])', opts: ['shortstop', 'third baseman', 'a red error'], a: 1,
+    tips: ['Shortstop sits next to the key <code>6</code>. Look for the key <code>5</code>.', '', 'In a list, spot 5 would be missing here. But this is a dictionary: 5 is a key, and it is on the card.'],
+    why: 'In a dictionary, <code>5</code> is just a label, not a spot. No counting from 0. The value next to the key 5 is third baseman.' },
+  { skill: 'build', q: 'How do you make an empty card to fill in later?', opts: ['card = []', 'card = {}', 'card = ""'], a: 1,
+    tips: ['Square brackets make an empty <b>list</b>. A list wants spot numbers, not keys.', '', 'Two quotes with nothing between them make empty text, not a card.'],
+    why: 'Curly brackets with nothing inside, <code>{}</code>, make an empty dictionary. Then lines like <code>card["name"] = ...</code> add the facts one by one.' }
 ];
 
 registerLab('mlb', 7, {

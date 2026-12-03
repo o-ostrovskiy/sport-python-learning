@@ -33,7 +33,7 @@ export function saveNow() {
   }));
   const ok = store.set(progKey(S.gameSport, S.week), {
     v: labVersion(LABS[S.gameSport][S.week]), plays,
-    misses: S.misses, doneCount: S.doneCount, myVote: S.myVote, rvWrong: S.rvWrong, rvAt: S.rvAt,
+    misses: S.misses, doneCount: S.doneCount, myVote: S.myVote, rvWrong: S.rvWrong, rvPicks: S.rvPicks, rvAt: S.rvAt,
     scroll: Math.round($('#nb').scrollTop),
   });
   $('#saved').classList.toggle('on', ok);   // the ✓ shows only when the browser really kept it
@@ -61,6 +61,7 @@ addEventListener('pagehide', saveNow);
 export function restoreBoxes(rec) {
   Object.assign(S.misses, rec.misses);
   S.rvWrong = rec.rvWrong || {};
+  S.rvPicks = rec.rvPicks || {};
   S.myVote = rec.myVote;
   S.rvAt = rec.rvAt ?? -1;
   S.doneCount = 0;

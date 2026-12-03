@@ -120,7 +120,10 @@ async function checkLab(name) {
     } else fail(`${tag}: unknown kind`);
   }
   const rv = lab.review || []; if (rv.length < 5 || rv.length > 6) warn(`${rv.length} review questions (aim for 5–6)`);
-  rv.forEach((r, k) => { if (!skills.includes(r.skill)) fail(`review ${k + 1}: unknown skill`); if (r.opts?.length !== 3 || !(r.a >= 0 && r.a < 3)) fail(`review ${k + 1}: needs 3 opts and a`); });
+  rv.forEach((r, k) => { if (!skills.includes(r.skill)) fail(`review ${k + 1}: unknown skill`); if (r.opts?.length !== 3 || !(r.a >= 0 && r.a < 3)) fail(`review ${k + 1}: needs 3 opts and a`);
+    if (!r.why) fail(`review ${k + 1}: needs why (why the right answer is right)`);
+    if (!Array.isArray(r.tips) || r.tips.length !== 3) fail(`review ${k + 1}: needs 3 tips ('' for the right option)`);
+    else r.tips.forEach((t, j) => { if (j !== r.a && !t) fail(`review ${k + 1}: no tip for wrong option ${j}`); }); });
   for (const s of skills) if (!rv.some(r => r.skill === s)) warn(`no review question for skill "${s}"`);
   return { fails, warns, plays: plays.length };
 }

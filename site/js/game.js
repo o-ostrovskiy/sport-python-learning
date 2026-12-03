@@ -108,7 +108,7 @@ export async function startGame(w, i) {
   S.week = i; S.gameSport = S.sport;
   S.LAB = lab.cells; S.REVIEW = lab.review; S.SKILL_NAMES = lab.skills;
   S.misses = Object.fromEntries(Object.keys(S.SKILL_NAMES).map(k => [k, 0]));
-  S.doneCount = 0; S.rvWrong = {}; S.rvAt = -1; S.myVote = undefined;
+  S.doneCount = 0; S.rvWrong = {}; S.rvPicks = {}; S.rvAt = -1; S.myVote = undefined;
   resetAsk();
   $('#qtr').textContent = w.stadium.toUpperCase();
   $('#film')?.remove();
@@ -340,24 +340,37 @@ function review(i) {
     <div class="opts">${r.opts.map((o, k) => `<button class="opt" data-i="${k}">${esc(o)}</button>`).join('')}</div>`);
   if (i === 0) say('Film room time! A few quick questions about today, just for fun. One try each.');
   el.querySelectorAll('.opt').forEach(o => o.onclick = () => {
-    const ok = +o.dataset.i === r.a;
+    const k = +o.dataset.i, ok = k === r.a;
     el.querySelectorAll('.opt').forEach(b => b.disabled = true);
     o.classList.add(ok ? 'right' : 'wrong');
     if (!ok) {
       S.rvWrong[r.skill] = true;
       el.querySelector(`[data-i="${r.a}"]`).classList.add('right');
     }
+    S.rvPicks[i] = k;
     S.rvAt = i + 1;
     saveNow();
-    say(ok ? 'Yes! Locked in.' : 'Good try! The green one is the answer. Now you know it.', ok ? 'jump' : '');
-    setTimeout(() => i + 1 < S.REVIEW.length ? review(i + 1) : report(), 1400);
+    // The child asked for this: after a wrong pick, say why it is wrong and what the right answer does.
+    el.insertAdjacentHTML('beforeend', explain(r, k));
+    const last = i + 1 === S.REVIEW.length;
+    const next = { label: last ? 'See what you learned 🏆' : 'Next question →', go: () => last ? report() : review(i + 1) };
+    say(ok ? 'Yes! Locked in.' : `Good try! ${r.tips[k]}`, ok ? 'jump' : '', next);
   });
+}
+// The explanation under a film review question: why the pick was wrong (if it was) and why the answer is right.
+function explain(r, k) {
+  const ok = k === r.a;
+  return `<div class="why">${ok ? '' : `<p><b>❌ ${esc(r.opts[k])}</b><br>${r.tips[k]}</p>`}<p><b>✅ ${esc(r.opts[r.a])}</b><br>${r.why}</p></div>`;
 }
 function report() {
   // Only what was learned, never a grade: the child asked not to see "Not yet" or "Practice more" at the end.
   const names = S.SKILL_NAMES;
   const rows = Object.keys(names).map(k => `<div class="rep">${names[k]}<span class="g">✅</span></div>`).join('');
-  card(`<span class="tag">🏆 TODAY YOU LEARNED</span><div class="big">🏆</div><div class="task" style="text-align:center"><b>Week ${S.week + 1} final: You 7, Bugs 0</b></div>${rows}`);
+  // The questions missed in the film review come back once more, each with its explanation.
+  const missed = S.REVIEW.map((r, i) => [r, S.rvPicks[i]]).filter(([r, k]) => k !== undefined && k !== r.a);
+  const again = missed.length ? `<span class="tag" style="margin-top:22px">🎬 WORTH ANOTHER LOOK</span>` +
+    missed.map(([r, k]) => `<div class="again"><div class="task">${r.q}</div>${r.code ? `<pre class="show">${esc(r.code)}</pre>` : ''}${explain(r, k)}</div>`).join('') : '';
+  card(`<span class="tag">🏆 TODAY YOU LEARNED</span><div class="big">🏆</div><div class="task" style="text-align:center"><b>Week ${S.week + 1} final: You 7, Bugs 0</b></div>${rows}${again}`);
   $('#down').textContent = 'Final';
   const won = S.won[S.sport];
   if (!won.includes(S.week)) { won.push(S.week); store.set('wins', S.won); }

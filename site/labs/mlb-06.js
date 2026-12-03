@@ -161,12 +161,24 @@ for player in my_team:
       return { ok: true, msg: `A scouting report for ${(await q('len(my_team)'))} players, built from four machines you made yourself. Machine built, Engineer!` }; } }
 ];
 const REVIEW = [
-  { skill: 'def', q: 'What does this box show when you run it?', code: 'def cheer():\n    print("Go!")', opts: ['Go!', 'nothing yet', 'a red error'], a: 1 },
-  { skill: 'def', q: 'Which line USES (calls) the machine cheer?', opts: ['def cheer():', 'cheer', 'cheer()'], a: 2 },
-  { skill: 'inputs', q: 'What prints?', code: 'def double(runs):\n    return runs * 2\n\nprint(double(4))', opts: ['8', '4', 'runs'], a: 0 },
-  { skill: 'ret', q: 'Which word hands an answer back from a machine?', opts: ['print', 'return', 'def'], a: 1 },
-  { skill: 'ret', q: 'What is in the box x?', code: 'def show(hits):\n    print(hits)\n\nx = show(3)', opts: ['3', 'hits', 'None'], a: 2 },
-  { skill: 'combo', q: 'Can one machine use another machine inside it?', opts: ['yes, like compare uses career_total', 'no, never', 'only inside a loop'], a: 0 }
+  { skill: 'def', q: 'What does this box show when you run it?', code: 'def cheer():\n    print("Go!")', opts: ['Go!', 'nothing yet', 'a red error'], a: 1,
+    tips: ['<code>def</code> only builds the machine. Nobody switched it on with <code>cheer()</code>, so the <code>print</code> inside never runs.', '', 'The code is fine: a colon, and a line pushed in. There is no mistake, so there is no red error.'],
+    why: '<code>def</code> teaches Python a new command called <code>cheer</code>, but it does not run it. Building a machine and switching it on are two different things.' },
+  { skill: 'def', q: 'Which line USES (calls) the machine cheer?', opts: ['def cheer():', 'cheer', 'cheer()'], a: 2,
+    tips: ['This line builds the machine. <code>def</code> teaches Python the new command, but it does not switch it on.', 'Close! Just the name, with no round brackets, does not switch the machine on.', ''],
+    why: 'To call a machine, write its name with round brackets: <code>cheer()</code>. Then Python runs the lines inside it.' },
+  { skill: 'inputs', q: 'What prints?', code: 'def double(runs):\n    return runs * 2\n\nprint(double(4))', opts: ['8', '4', 'runs'], a: 0,
+    tips: ['', '4 is what goes <b>into</b> the machine. The machine does math with it and hands back a new answer.', '<code>runs</code> is the name of the input box. Python never prints the name, only the answer the machine hands back.'],
+    why: '<code>double(4)</code> puts 4 into the box <code>runs</code>. Then 4 * 2 = 8, <code>return</code> hands back 8, and <code>print</code> shows it.' },
+  { skill: 'ret', q: 'Which word hands an answer back from a machine?', opts: ['print', 'return', 'def'], a: 1,
+    tips: ['<code>print</code> only shows something on the screen for you. It does not hand anything back to Python.', '', '<code>def</code> builds a new machine. It does not hand back an answer.'],
+    why: '<code>return</code> means "the machine is done, and this is the answer it hands back". Then you can save it in a box or compare it.' },
+  { skill: 'ret', q: 'What is in the box x?', code: 'def show(hits):\n    print(hits)\n\nx = show(3)', opts: ['3', 'hits', 'None'], a: 2,
+    tips: ['Close! The machine shows 3 on the screen. But it uses <code>print</code>, not <code>return</code>, so it hands nothing back to <code>x</code>.', '<code>hits</code> is the name of the input box inside the machine. It never goes into <code>x</code>.', ''],
+    why: 'The machine has no <code>return</code>. It prints 3 on the screen, but it hands back nothing, so <code>x</code> holds <code>None</code>, Python\'s word for "nothing".' },
+  { skill: 'combo', q: 'Can one machine use another machine inside it?', opts: ['yes, like compare uses career_total', 'no, never', 'only inside a loop'], a: 0,
+    tips: ['', 'They can! Your <code>compare</code> machine called <code>career_total</code> twice inside it.', 'No loop is needed. <code>compare</code> calls <code>career_total</code> twice with no loop at all.'],
+    why: 'A machine can call any machine you already built. <code>compare</code> asks <code>career_total</code> for each player\'s total, then decides who wins.' }
 ];
 
 registerLab('mlb', 6, {

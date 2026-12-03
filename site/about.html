@@ -45,17 +45,17 @@ th{color:var(--soft);font-weight:600}
     <ul>
       <li><b>Guess, run, change.</b> The child first guesses what a small piece of code will do, runs it, and then changes it.</li>
       <li><b>Python in the page.</b> The code runs inside the web page. There is nothing to install and no account to make.</li>
-      <li><b>Every answer is checked.</b> Coach Andrew looks at the result and says what went wrong in plain words, with hints that go from gentle to exact.</li>
+      <li><b>Every answer is checked.</b> Coach Andrew, the coach in the game, looks at the result and says what went wrong in plain words, with hints that go from gentle to exact.</li>
       <li><b>A short review at the end.</b> A few one-try questions show which ideas stuck and which need more practice.</li>
     </ul>
 
     <h2>For parents</h2>
     <div class="note">Sit with your child for the first game. After that, most children can play on their own, and the review at the end tells you what to practice.</div>
     <ul>
-      <li><b>Who it is for:</b> ages about 8 to 12 who can read short English sentences. No coding experience needed.</li>
+      <li><b>Who it is for:</b> children aged about 8 to 12. No coding experience needed.</li>
       <li><b>What you need:</b> a computer or tablet with a keyboard and a current web browser. A phone screen is too small for writing code.</li>
       <li><b>Pace:</b> one game a week works well. A game can be split over two days.</li>
-      <li><b>Same lessons as notebooks:</b> every lab also exists as a Google Colab notebook in the <a href="https://github.com/o-ostrovskiy/sport-python-learning">project's GitHub repository</a>.</li>
+      <li><b>Same lessons as notebooks:</b> every lesson also exists as a Google Colab notebook in the <a href="https://github.com/o-ostrovskiy/sport-python-learning">project's GitHub repository</a>.</li>
     </ul>
 
     <h2 id="privacy">Privacy</h2>
@@ -63,7 +63,7 @@ th{color:var(--soft);font-weight:600}
     <table>
       <tr><th>What</th><th>Where it goes</th></tr>
       <tr><td>Name, email, account</td><td>Never asked for. There are no accounts.</td></tr>
-      <tr><td>Progress (which games are won, a game not yet finished with the code typed in it, calendar start date, voice on or off)</td><td>Saved only in this browser on this device, so a half-played game can continue later. Clearing the browser's site data erases it. A finished game keeps only its trophy.</td></tr>
+      <tr><td>Progress: which games are won, an unfinished game and the code typed in it, the calendar start date, and whether the voice is on</td><td>Saved only in this browser on this device, so a half-played game can continue later. Clearing the browser's site data erases it. A finished game keeps only its trophy.</td></tr>
       <tr><td>The code and answers your child types</td><td>They run inside the browser and are checked there. While a game is unfinished they are kept in this browser (see Progress). They are never sent to us or to anyone else.</td></tr>
       <tr><td>A copy of the game's own files (Python, the lesson data, the pages)</td><td>Kept in this browser after the first visit, so the next visit opens in seconds and an open game keeps working if the internet drops. These are only our site's files, nothing about your child. Clearing the browser's site data erases them.</td></tr>
       <tr><td>The coach's voice</td><td>Recordings that are part of the site. The microphone is never used.</td></tr>
@@ -76,7 +76,7 @@ th{color:var(--soft);font-weight:600}
     <h2 id="coach">How the coach works</h2>
     <ul>
       <li>Coach Andrew is not a chatbot. Every line he says, every hint and every check was written ahead of time by a person, and tested.</li>
-      <li>He looks at the result of your child's code inside the browser and picks the line that fits.</li>
+      <li>He looks at the result of your child's code inside the browser and picks the prepared reply that fits.</li>
       <li>He gives hints that go from gentle to exact, not finished answers on the first try.</li>
       <li>He never asks for personal details, and there is no box to type to him.</li>
     </ul>
@@ -92,8 +92,8 @@ th{color:var(--soft);font-weight:600}
     <p>For the grown-ups who like to look under the hood. The whole site is plain files: web pages, a few scripts, pictures and small data tables. There is no app server, no database and no accounts behind it.</p>
     <ul>
       <li><b>Pages:</b> plain HTML, CSS and JavaScript, with no framework and no build step. The game is a handful of small JavaScript modules: the coach, the map, Python, the lessons and saving.</li>
-      <li><b>Python in the page:</b> <a href="https://pyodide.org">Pyodide</a>, the Python language (with the pandas and matplotlib tools) made to run inside a web browser. It is sent from our own site and kept in the browser after the first visit. Your child's code runs on your own device, in a separate background worker: a loop that never ends cannot freeze the page, and a ⏹ Stop button ends it. When Python asks a question with <code>input( )</code>, the child answers in a box on the page.</li>
-      <li><b>Code boxes:</b> <a href="https://codemirror.net">CodeMirror</a>, served from our own site. It colours the Python, numbers the lines and indents the line after a colon by itself.</li>
+      <li><b>Python in the page:</b> <a href="https://pyodide.org">Pyodide</a>, the Python language (with the pandas and matplotlib tools) made to run inside a web browser. It is sent from our own site and kept in the browser after the first visit. Your child's code runs on your own device, in a separate background process (a web worker), so a loop that never ends cannot freeze the page, and a ⏹ Stop button ends it. When Python asks a question with <code>input( )</code>, the child answers in a box on the page.</li>
+      <li><b>Code boxes:</b> <a href="https://codemirror.net">CodeMirror</a>, served from our own site. It colors the Python, numbers the lines and indents the line after a colon by itself.</li>
       <li><b>Lessons:</b> one small file per game day holds its missions, hints and checks. When your child presses Run, the page compares the result with what the lesson expects and picks the coach's line.</li>
       <li><b>Data:</b> trimmed copies of the open NFL and MLB data, small enough for a browser to load.</li>
       <li><b>Map:</b> one drawing of the 48 states, made once from the US Census Bureau's outlines. The stadiums are placed on it ahead of time, so the page needs no map service and no map library.</li>

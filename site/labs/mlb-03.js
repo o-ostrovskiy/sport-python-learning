@@ -111,12 +111,24 @@ const CELLS = [
       return { ok: true, msg: 'It\'s a tie! You found a bug in a machine and fixed it. And the matchup from the stats still works: Kyle Schwarber 385, Pete Alonso 307. Great call, Umpire!' }; } }
 ];
 const REVIEW = [
-  { skill: 'yesno', q: 'What prints?', code: 'print(7 >= 7)', opts: ['True', 'False', '7'], a: 0 },
-  { skill: 'yesno', q: 'Which symbol asks "is it smaller, or the same"?', opts: ['<', '<=', '=='], a: 1 },
-  { skill: 'ifelse', q: 'What is wrong here?', code: 'if runner_time < throw_time\n    print("Safe!")', opts: ['the colon is missing after the if line', 'the quotes are wrong', 'nothing is wrong'], a: 0 },
-  { skill: 'ifelse', q: 'What prints?', code: 'strikes = 2\nif strikes >= 3:\n    print("Out")\nelse:\n    print("Still batting")', opts: ['Out', 'Still batting', 'both lines'], a: 1 },
-  { skill: 'elif', q: 'What prints?', code: 'hr = 55\nif hr >= 30:\n    print("Big")\nelif hr >= 50:\n    print("Monster")\nelse:\n    print("Solid")', opts: ['Big', 'Monster', 'Big and Monster'], a: 0 },
-  { skill: 'machine', q: 'In compare, the totals are the same. Why did the old machine pick player 2?', opts: ['player 2 is always better', 'total1 > total2 is False, so Python went to else', 'Python picks a winner by chance'], a: 1 }
+  { skill: 'yesno', q: 'What prints?', code: 'print(7 >= 7)', opts: ['True', 'False', '7'], a: 0,
+    tips: ['', 'Close! 7 is not bigger than 7, but <code>&gt;=</code> also says yes when they are the same.', '<code>7 &gt;= 7</code> is a question, so Python prints its answer, True or False, not the number.'],
+    why: '<code>&gt;=</code> asks "is it at least 7?" 7 is the same as 7, so the answer is True.' },
+  { skill: 'yesno', q: 'Which symbol asks "is it smaller, or the same"?', opts: ['<', '<=', '=='], a: 1,
+    tips: ['Close! <code>&lt;</code> only asks "is it smaller?" On a tie it says False.', '', '<code>==</code> only asks "is it the same?" A smaller number would get False.'],
+    why: '<code>&lt;=</code> is "smaller" and "the same" put together. It means "at most", like the tie-goes-to-the-runner fix.' },
+  { skill: 'ifelse', q: 'What is wrong here?', code: 'if runner_time < throw_time\n    print("Safe!")', opts: ['the colon is missing after the if line', 'the quotes are wrong', 'nothing is wrong'], a: 0,
+    tips: ['', 'The quotes are fine: <code>"Safe!"</code> starts and ends with a quote mark. Look at the end of the <code>if</code> line.', 'Python would show a red <code>SyntaxError</code>. Look at the end of the <code>if</code> line.'],
+    why: 'An <code>if</code> line must end with a colon <code>:</code>, which means "here is what to do". Without it, Python shows <code>SyntaxError: expected \':\'</code>.' },
+  { skill: 'ifelse', q: 'What prints?', code: 'strikes = 2\nif strikes >= 3:\n    print("Out")\nelse:\n    print("Still batting")', opts: ['Out', 'Still batting', 'both lines'], a: 1,
+    tips: ['2 is not at least 3, so the <code>if</code> question is False and Python skips the "Out" line.', '', 'Only one line prints. Python does either the <code>if</code> line or the <code>else</code> line, never both.'],
+    why: '<code>2 &gt;= 3</code> is False, so Python skips the <code>if</code> line and does the <code>else</code> line: Still batting.' },
+  { skill: 'elif', q: 'What prints?', code: 'hr = 55\nif hr >= 30:\n    print("Big")\nelif hr >= 50:\n    print("Monster")\nelse:\n    print("Solid")', opts: ['Big', 'Monster', 'Big and Monster'], a: 0,
+    tips: ['', '55 is at least 50, but Python never gets to that rule. The rule above it is already True.', 'Only one line prints. After the first True, Python skips everything below it.'],
+    why: 'Python asks from the top. <code>55 &gt;= 30</code> is True, so it prints Big and skips the rest. The first True wins, so the order of rules matters.' },
+  { skill: 'machine', q: 'In compare, the totals are the same. Why did the old machine pick player 2?', opts: ['player 2 is always better', 'total1 > total2 is False, so Python went to else', 'Python picks a winner by chance'], a: 1,
+    tips: ['The totals are the same, so player 2 is not better. The machine just had no rule for a tie.', '', 'Nothing is random here. The same totals give the same answer every time.'],
+    why: 'On a tie, <code>total1 &gt; total2</code> is False. So Python skips the <code>if</code> and does the <code>else</code>, which names player 2. That is the bug the <code>elif</code> fixes.' }
 ];
 
 registerLab('mlb', 3, {

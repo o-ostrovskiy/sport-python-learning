@@ -121,12 +121,24 @@ const CELLS = [
       return { ok: true, msg: `Only ${(await q('len(careers[(careers["HR"] >= 500) & (careers["SO"] < 1000)])'))} players ever did it: Mel Ott and Ted Williams. Hitting the ball far <b>without</b> missing much is super rare. That is what makes a legend, and you found them with one line.` }; } }
 ];
 const REVIEW = [
-  { skill: 'variables', q: 'Which line puts 99 into a locker called number?', opts: ['99 = number', 'number = 99', 'number == 99'], a: 1 },
-  { skill: 'variables', q: 'What prints?', code: 'city = "Seattle"\nprint(city)', opts: ['city', '"Seattle"', 'Seattle'], a: 2 },
-  { skill: 'math', q: 'What prints?', code: 'bases = 2 * 4 + 3\nprint(bases)', opts: ['11', '14', '243'], a: 0 },
-  { skill: 'functions', q: 'Which line uses the machine and shows the answer?', opts: ['time_to_plate = 90', 'print(time_to_plate(90))', 'print("time_to_plate(90)")'], a: 1 },
-  { skill: 'tables', q: 'Which line shows the biggest home run seasons first?', opts: ['stats.sort_values("HR", ascending=False)', 'stats.head("HR")', 'len(stats)'], a: 0 },
-  { skill: 'tables', q: 'Why did we use .dropna(subset=["SO"]) before adding up careers?', opts: ['to sort the players', 'to skip seasons where nobody counted strikeouts', 'to make the chart bigger'], a: 1 }
+  { skill: 'variables', q: 'Which line puts 99 into a locker called number?', opts: ['99 = number', 'number = 99', 'number == 99'], a: 1,
+    tips: ['Backwards! The locker name goes on the left of <code>=</code>, and what goes inside goes on the right.', '', 'Two equals signs <code>==</code> ask a question: "is number the same as 99?" They do not put anything in the locker.'],
+    why: 'The name goes on the left, the value on the right. One <code>=</code> means "put 99 into the locker called <code>number</code>".' },
+  { skill: 'variables', q: 'What prints?', code: 'city = "Seattle"\nprint(city)', opts: ['city', '"Seattle"', 'Seattle'], a: 2,
+    tips: ['<code>city</code> has no quotes, so Python opens the locker and shows what is inside, not the word "city".', 'Close! The quotes only tell Python where the text starts and ends. They never get printed.', ''],
+    why: '<code>city</code> has no quotes, so Python opens the locker. Inside is the text Seattle, and <code>print</code> shows it without the quotes.' },
+  { skill: 'math', q: 'What prints?', code: 'bases = 2 * 4 + 3\nprint(bases)', opts: ['11', '14', '243'], a: 0,
+    tips: ['', 'That is 2 * 7. But Python does <code>*</code> before <code>+</code>, like in math class, so it does 2 * 4 first.', 'Python does real math with numbers. It does not glue the digits together.'],
+    why: 'Times comes first: 2 * 4 = 8. Then plus: 8 + 3 = 11.' },
+  { skill: 'functions', q: 'Which line uses the machine and shows the answer?', opts: ['time_to_plate = 90', 'print(time_to_plate(90))', 'print("time_to_plate(90)")'], a: 1,
+    tips: ['This line puts 90 into a locker called <code>time_to_plate</code>. It does not use the machine, and it even covers it up.', '', 'The quotes turn it into plain text, so Python just prints the letters and never runs the machine.'],
+    why: '<code>time_to_plate(90)</code> feeds 90 into the machine, and <code>print</code> shows the answer it gives back.' },
+  { skill: 'tables', q: 'Which line shows the biggest home run seasons first?', opts: ['stats.sort_values("HR", ascending=False)', 'stats.head("HR")', 'len(stats)'], a: 0,
+    tips: ['', '<code>.head()</code> shows the first rows, and it wants a number of rows, not a column name. It does not sort anything.', '<code>len</code> counts the rows. It gives one number, not players.'],
+    why: '<code>sort_values("HR")</code> puts the rows in order by home runs, and <code>ascending=False</code> means biggest first.' },
+  { skill: 'tables', q: 'Why did we use .dropna(subset=["SO"]) before adding up careers?', opts: ['to sort the players', 'to skip seasons where nobody counted strikeouts', 'to make the chart bigger'], a: 1,
+    tips: ['Sorting is the job of <code>sort_values</code>. <code>.dropna</code> throws rows away.', '', 'The chart size comes from <code>plt.figure(figsize=...)</code>. <code>.dropna</code> works on the table, not the chart.'],
+    why: 'Long ago nobody wrote strikeouts down, so those boxes are empty. <code>.dropna</code> skips those seasons, so a great old hitter does not look like he never struck out.' }
 ];
 
 registerLab('mlb', 1, {

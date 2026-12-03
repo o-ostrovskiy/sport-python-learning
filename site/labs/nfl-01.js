@@ -88,11 +88,21 @@ const LAB1 = [
     check: async ({ guess }) => ({ ok: true, missed: +guess !== 6, msg: (+guess === 6 ? 'You called it: 6! ' : `You guessed ${esc(String(guess))}, the answer is 6. `) + 'Anquan Boldin ran 4.72 and still gained 13,780 yards. Catching, routes and smarts matter too. That is why teams hire analysts like you.' }) }
 ];
 const REVIEW1 = [
-  { skill: 'variables', q: 'Which line puts 18 into a locker called number?', opts: ['18 = number', 'number = 18', 'number == 18'], a: 1 },
-  { skill: 'variables', q: 'What prints?', code: 'city = "Dallas"\nprint(city)', opts: ['city', '"Dallas"', 'Dallas'], a: 2 },
-  { skill: 'math', q: 'What prints?', code: 'points = 2 * 6 + 3\nprint(points)', opts: ['15', '18', '263'], a: 0 },
-  { skill: 'functions', q: 'Which line uses the machine and shows the answer?', opts: ['speed_mph = 4.5', 'print(speed_mph(4.5))', 'print("speed_mph(4.5)")'], a: 1 },
-  { skill: 'tables', q: 'Which line shows the 5 slowest players?', code: 'fastest = combine.dropna(subset=["forty"]).sort_values("forty")', opts: ['fastest.head(5)', 'len(fastest)', 'fastest.tail(5)'], a: 2 }
+  { skill: 'variables', q: 'Which line puts 18 into a locker called number?', opts: ['18 = number', 'number = 18', 'number == 18'], a: 1,
+    tips: ['Backwards! The locker name goes on the left of <code>=</code>, and what goes inside goes on the right.', '', 'Two equals signs <code>==</code> ask a question: "is number equal to 18?" They do not put anything in the locker.'],
+    why: 'The name goes on the left, the value on the right. One <code>=</code> means "put 18 into the locker called <code>number</code>".' },
+  { skill: 'variables', q: 'What prints?', code: 'city = "Dallas"\nprint(city)', opts: ['city', '"Dallas"', 'Dallas'], a: 2,
+    tips: ['<code>city</code> has no quotes, so Python opens the locker and shows what is inside, not the word "city".', 'Close! The quotes only tell Python where the text starts and ends. They never get printed.', ''],
+    why: '<code>city</code> has no quotes, so Python opens the locker. Inside is the text Dallas, and <code>print</code> shows it without the quotes.' },
+  { skill: 'math', q: 'What prints?', code: 'points = 2 * 6 + 3\nprint(points)', opts: ['15', '18', '263'], a: 0,
+    tips: ['', 'That is 2 * 9. But Python does <code>*</code> before <code>+</code>, like in math class, so it does 2 * 6 first.', 'Python does real math with numbers, it does not glue the digits together.'],
+    why: 'Times comes first: 2 * 6 = 12. Then plus: 12 + 3 = 15.' },
+  { skill: 'functions', q: 'Which line uses the machine and shows the answer?', opts: ['speed_mph = 4.5', 'print(speed_mph(4.5))', 'print("speed_mph(4.5)")'], a: 1,
+    tips: ['This line puts 4.5 into a locker called <code>speed_mph</code>. It does not use the machine, and it even covers it up.', '', 'The quotes turn it into plain text, so Python just prints the letters and never runs the machine.'],
+    why: '<code>speed_mph(4.5)</code> feeds 4.5 into the machine, and <code>print</code> shows the answer it gives back.' },
+  { skill: 'tables', q: 'Which line shows the 5 slowest players?', code: 'fastest = combine.dropna(subset=["forty"]).sort_values("forty")', opts: ['fastest.head(5)', 'len(fastest)', 'fastest.tail(5)'], a: 2,
+    tips: ['The table is sorted from fastest to slowest, so <code>head</code> shows the top: the 5 fastest.', '<code>len</code> counts the rows. It gives one number, not players.', ''],
+    why: 'The table is sorted from fastest to slowest, so the slowest players are at the bottom. <code>tail(5)</code> shows the last 5 rows.' }
 ];
 
 registerLab('nfl', 1, {

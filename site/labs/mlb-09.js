@@ -115,12 +115,24 @@ const CELLS = [
 ];
 
 const REVIEW = [
-  { skill: 'bars', q: 'In plt.bar(seasons, homers), what does the SECOND list do?', opts: ['says where each bar stands', 'says how tall each bar is', 'writes the title'], a: 1 },
-  { skill: 'bars', q: 'A chart shows bars but no words at all. What is wrong?', opts: ['Nothing, bars are enough', 'Nobody can tell what the bars count', 'Python will show a red error'], a: 1 },
-  { skill: 'data', q: 'The chart comes out empty: no bars. What most likely happened?', opts: ['The player\'s name is misspelled', 'The player hit too many home runs', 'plt.show() ran twice'], a: 0 },
-  { skill: 'lines', q: 'Which command draws a line chart?', opts: ['plt.bar( )', 'plt.plot( )', 'plt.title( )'], a: 1 },
-  { skill: 'compare', q: 'Two lines are on one chart. What tells you which line is which player?', opts: ['plt.xlabel( )', 'label=name and plt.legend( )', 'marker="o"'], a: 1 },
-  { skill: 'compare', q: 'Why did we count "season of his career" (1, 2, 3…) for Ruth and Judge?', opts: ['Because they played about 80 years apart', 'Because years can\'t go on a chart', 'To make the lines shorter'], a: 0 }
+  { skill: 'bars', q: 'In plt.bar(seasons, homers), what does the SECOND list do?', opts: ['says where each bar stands', 'says how tall each bar is', 'writes the title'], a: 1,
+    tips: ['That is the job of the <b>first</b> list, <code>seasons</code>. It puts each bar at its year along the bottom.', '', 'Lists never write the title. <code>plt.title( )</code> does that, on its own line.'],
+    why: 'In <code>plt.bar</code>, the first list says where each bar stands and the second list says how tall it is. So 2022 goes with 62, and so on.' },
+  { skill: 'bars', q: 'A chart shows bars but no words at all. What is wrong?', opts: ['Nothing, bars are enough', 'Nobody can tell what the bars count', 'Python will show a red error'], a: 1,
+    tips: ['Bars alone are a mystery. Are they home runs? Hot dogs? Without words, a friend cannot tell.', '', 'Python draws the bars just fine with no words. The problem is for the people reading it, not for Python.'],
+    why: 'A chart without words is a mystery. <code>plt.title</code>, <code>plt.xlabel</code> and <code>plt.ylabel</code> tell the reader what the bars count.' },
+  { skill: 'data', q: 'The chart comes out empty: no bars. What most likely happened?', opts: ['The player\'s name is misspelled', 'The player hit too many home runs', 'plt.show() ran twice'], a: 0,
+    tips: ['', 'More home runs just make taller bars. They never make the bars go away.', '<code>plt.show()</code> only shows what was drawn. It does not erase bars that were there.'],
+    why: 'If the name is not spelled exactly like in the data, with capital letters, <code>stats[stats["name"] == name]</code> finds no rows. No rows means no bars.' },
+  { skill: 'lines', q: 'Which command draws a line chart?', opts: ['plt.bar( )', 'plt.plot( )', 'plt.title( )'], a: 1,
+    tips: ['<code>plt.bar( )</code> draws a bar chart. Bars are best for comparing sizes.', '', '<code>plt.title( )</code> only writes the headline at the top. It draws no line.'],
+    why: '<code>plt.plot( )</code> puts a dot for each season and connects the dots, so your eye can follow the ups and downs.' },
+  { skill: 'compare', q: 'Two lines are on one chart. What tells you which line is which player?', opts: ['plt.xlabel( )', 'label=name and plt.legend( )', 'marker="o"'], a: 1,
+    tips: ['<code>plt.xlabel( )</code> writes under the bottom line, like "Season". It does not name the players.', '', '<code>marker="o"</code> puts a round dot at every season. The dots do not say whose line it is.'],
+    why: '<code>label=name</code> sticks a name tag on each line, and <code>plt.legend()</code> draws the little box that says who is who.' },
+  { skill: 'compare', q: 'Why did we count "season of his career" (1, 2, 3…) for Ruth and Judge?', opts: ['Because they played about 80 years apart', 'Because years can\'t go on a chart', 'To make the lines shorter'], a: 0,
+    tips: ['', 'Years can go on a chart: your first charts had 2022, 2023 and so on along the bottom.', 'The lines keep the same dots, one for each season. Only the numbers along the bottom change.'],
+    why: 'By year, Ruth sits far left and Judge far right, about 80 years apart. Counting 1, 2, 3 starts both careers at 1, so they stand side by side.' }
 ];
 
 registerLab('mlb', 9, {

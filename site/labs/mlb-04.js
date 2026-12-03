@@ -80,12 +80,24 @@ const CELLS = [
       return { ok: true, msg: `Seven players, and your last one is ${esc(String((await q('str(my_team[6])'))))}, at spot 6: one less than <code>len( )</code>. Great lineup, Manager!` }; } }
 ];
 const REVIEW = [
-  { skill: 'lists', q: 'Which one is a correct list of two players?', opts: ['["Juan Soto" "Pete Alonso"]', '["Juan Soto", "Pete Alonso"]', '"Juan Soto", "Pete Alonso"'], a: 1 },
-  { skill: 'index', q: 'What prints?', code: 'lineup = ["Ohtani", "Judge", "Soto"]\nprint(lineup[2])', opts: ['Judge', 'Soto', 'a red error'], a: 1 },
-  { skill: 'index', q: 'A lineup has 9 batters. What is the number of the LAST spot?', opts: ['9', '8', '0'], a: 1 },
-  { skill: 'methods', q: 'Which line adds Juan Soto to the end of the team?', opts: ['team.append("Juan Soto")', 'team + "Juan Soto"', 'team["Juan Soto"]'], a: 0 },
-  { skill: 'methods', q: 'What prints?', code: 'team = ["Aaron Judge"]\nprint("aaron judge" in team)', opts: ['True', 'False', 'Aaron Judge'], a: 1 },
-  { skill: 'tables', q: 'names is a column from the table. What does list(names) do?', opts: ['counts the names', 'sorts the names', 'turns them into a proper list'], a: 2 }
+  { skill: 'lists', q: 'Which one is a correct list of two players?', opts: ['["Juan Soto" "Pete Alonso"]', '["Juan Soto", "Pete Alonso"]', '"Juan Soto", "Pete Alonso"'], a: 1,
+    tips: ['Close! There is no comma between the names, so Python glues them into one long name. This list has only 1 player.', '', 'The names and the comma are fine, but the square brackets <code>[ ]</code> are missing. A list starts and ends with them.'],
+    why: 'A list needs square brackets <code>[ ]</code> around it and a comma between players. This one has both, so it holds 2 players.' },
+  { skill: 'index', q: 'What prints?', code: 'lineup = ["Ohtani", "Judge", "Soto"]\nprint(lineup[2])', opts: ['Judge', 'Soto', 'a red error'], a: 1,
+    tips: ['Judge is the second name, but Python counts from 0. Judge is at spot 1, not spot 2.', '', 'There are 3 names, so the spots are 0, 1 and 2. Spot 2 exists, so there is no error.'],
+    why: 'Python counts from 0: Ohtani is spot 0, Judge is spot 1, Soto is spot 2. So <code>lineup[2]</code> is Soto.' },
+  { skill: 'index', q: 'A lineup has 9 batters. What is the number of the LAST spot?', opts: ['9', '8', '0'], a: 1,
+    tips: ['Python counts from 0, so 9 batters use spots 0 to 8. Asking for spot 9 gives an <code>IndexError</code>.', '', 'Spot 0 is the first batter, the leadoff hitter, not the last one.'],
+    why: 'The spots start at 0, so the last spot is always one less than <code>len( )</code>. 9 batters: 9 - 1 = 8.' },
+  { skill: 'methods', q: 'Which line adds Juan Soto to the end of the team?', opts: ['team.append("Juan Soto")', 'team + "Juan Soto"', 'team["Juan Soto"]'], a: 0,
+    tips: ['', 'A plus sign cannot add a name to a list. Python shows a red error. To add to the end, use <code>.append( )</code>.', 'Square brackets after a list ask for a spot number, like <code>team[0]</code>. A name is not a spot number, so Python shows a red error.'],
+    why: '<code>.append( )</code> means "add to the end". The dot means "do this to that": to <code>team</code>, add Juan Soto at the end.' },
+  { skill: 'methods', q: 'What prints?', code: 'team = ["Aaron Judge"]\nprint("aaron judge" in team)', opts: ['True', 'False', 'Aaron Judge'], a: 1,
+    tips: ['Close! But to Python a small <code>a</code> and a big <code>A</code> are different letters, so the names do not match.', '', '<code>in</code> never gives back a name. It only answers True or False.'],
+    why: 'The team has <code>"Aaron Judge"</code> with big letters. <code>"aaron judge"</code> is spelled with small ones, so it is not exactly the same, and <code>in</code> says False.' },
+  { skill: 'tables', q: 'names is a column from the table. What does list(names) do?', opts: ['counts the names', 'sorts the names', 'turns them into a proper list'], a: 2,
+    tips: ['Counting is the job of <code>len( )</code>. <code>list( )</code> gives back the names themselves, not a number.', 'Sorting is the job of <code>sort_values</code>. <code>list( )</code> keeps the names in the same order.', ''],
+    why: '<code>list( )</code> turns the piece of the table into a proper list, with square brackets and commas. Then <code>[0]</code> and <code>in</code> work on it.' }
 ];
 
 registerLab('mlb', 4, {

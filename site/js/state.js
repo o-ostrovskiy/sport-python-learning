@@ -32,6 +32,7 @@ export const S = {
   misses: undefined,      // skill -> how often the child missed it (a hint counts half)
   doneCount: 0,
   rvWrong: {},            // skills missed in the film review
+  rvPicks: {},            // film review question number -> the option picked
   rvAt: -1,               // the film review question reached
   myVote: undefined,      // the answer of a quiz with vote: true
 };

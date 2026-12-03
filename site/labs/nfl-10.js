@@ -99,12 +99,24 @@ const LAB10 = [
 ];
 
 const REVIEW10 = [
-  { skill: 'plan', q: 'Your case file says "Seasons found: 0". What should you do?', opts: ['keep going, it is fine', 'check the spelling of the name', 'pick a different stat'], a: 1 },
-  { skill: 'plan', q: 'Which stat fits a question about a quarterback\'s passes?', opts: ['"receiving_yards"', '"passing_yards"', '"rushing_tds"'], a: 1 },
-  { skill: 'numbers', q: 'Which tool adds up a whole career?', opts: ['.max()', '.sum()', '.mean()'], a: 1 },
-  { skill: 'numbers', q: 'A counting loop uses "if number >= bar". With bar = 0, how many seasons count?', opts: ['none of them', 'all of them', 'only the best one'], a: 1 },
-  { skill: 'compare', q: 'A veteran has 15 seasons, a young star has 3. Which number compares them most fairly?', opts: ['the career total', 'the average season', 'the number of seasons'], a: 1 },
-  { skill: 'report', q: 'What makes an answer in a report strong?', opts: ['it has a number from the data in it', 'it is very long', 'it is in capital letters'], a: 0 }
+  { skill: 'plan', q: 'Your case file says "Seasons found: 0". What should you do?', opts: ['keep going, it is fine', 'check the spelling of the name', 'pick a different stat'], a: 1,
+    tips: ['It is not fine. The table is empty, so every number after it would be wrong, even with no red error.', '', 'The stat is not the problem. 0 seasons means Python found no rows for that name at all.'],
+    why: '0 seasons means no row matched the name. Usually it is spelling or capital letters, like "saquon barkley" instead of "Saquon Barkley".' },
+  { skill: 'plan', q: 'Which stat fits a question about a quarterback\'s passes?', opts: ['"receiving_yards"', '"passing_yards"', '"rushing_tds"'], a: 1,
+    tips: ['Receiving yards are for the players who <b>catch</b> the ball, not the one who throws it.', '', 'Rushing touchdowns come from <b>running</b> with the ball, not from passes.'],
+    why: 'A quarterback throws the passes, so <code>passing_yards</code> counts the yards from his passes. Pick the stat that fits the question.' },
+  { skill: 'numbers', q: 'Which tool adds up a whole career?', opts: ['.max()', '.sum()', '.mean()'], a: 1,
+    tips: ['<code>.max()</code> finds only the biggest number: his one best season.', '', '<code>.mean()</code> is the average: all seasons added up and shared out equally. That is one normal season.'],
+    why: '<code>.sum()</code> adds up every season in the column, so you get the whole career.' },
+  { skill: 'numbers', q: 'A loop counts touchdown seasons with "if number >= bar". With bar = 0, how many seasons count?', opts: ['none of them', 'all of them', 'only the best one'], a: 1,
+    tips: ['<code>&gt;=</code> means "bigger, or the same". A season with 0 or more clears a bar of 0.', '', 'The loop checks every season with the same question. It does not stop after the best one.'],
+    why: 'Nobody scores fewer than 0 touchdowns. So <code>number &gt;= 0</code> is True for every season, and they all count.' },
+  { skill: 'compare', q: 'A veteran has 15 seasons, a young star has 3. Which number compares them most fairly?', opts: ['the career total', 'the average season', 'the number of seasons'], a: 1,
+    tips: ['The veteran had 12 more seasons to pile up numbers, so his total is bigger even if he is not better.', '', 'That only says who played longer. It says nothing about how well they played.'],
+    why: 'The average season is the total divided by the number of seasons. It gives both players a fair fight, no matter how long they have played.' },
+  { skill: 'report', q: 'What makes an answer in a report strong?', opts: ['it has a number from the data in it', 'it is very long', 'it is in capital letters'], a: 0,
+    tips: ['', 'Long is not the same as strong. One or two sentences with a number say more than a page of words.', 'Capital letters make it loud, not strong. What proves your answer is the evidence.'],
+    why: 'A number from the data is your evidence. "2024 was his best season, with 2,005 yards" is stronger than "he is great".' }
 ];
 
 registerLab('nfl', 10, {
